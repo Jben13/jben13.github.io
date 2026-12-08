@@ -1,0 +1,346 @@
+
+/* =========================================
+   Toolbar Layout
+   ========================================= */
+
+.toolbar {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    rgb(13 10 23 / 35%),
+    transparent
+  );
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  gap: 2rem;
+
+  width: 100%;
+  max-width: 1440px;
+  min-height: 88px;
+
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 5rem);
+}
+
+
+/* =========================================
+   Personal Brand
+   ========================================= */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+
+  gap: 0.75rem;
+
+  color: var(--foreground);
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.brand:hover {
+  color: #C084FC;
+}
+
+.brandIcon {
+  width: 28px;
+  height: 28px;
+
+  color: #C084FC;
+
+  filter: drop-shadow(
+    0 0 8px rgb(192 132 252 / 45%)
+  );
+}
+
+.brandName {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+
+/* =========================================
+   Desktop Navigation
+   ========================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.navLink {
+  position: relative;
+
+  padding-block: 0.75rem;
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+
+  color: var(--muted-foreground);
+
+  transition: color 200ms ease;
+}
+
+.navLink::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    #C084FC,
+    transparent
+  );
+
+  opacity: 0;
+  transform: scaleX(0.4);
+
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.navLink:hover {
+  color: #E9A8FF;
+}
+
+.activeNavLink {
+  color: #C084FC;
+}
+
+.navLink:hover::after,
+.activeNavLink::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+
+/* =========================================
+   Résumé Button
+   ========================================= */
+
+.resumeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+
+  gap: 0.5rem;
+
+  min-height: 38px;
+  padding: 0.5rem 1rem;
+
+  border: 1px solid rgb(192 132 252 / 50%);
+  border-radius: var(--radius);
+
+  background: rgb(36 25 54 / 40%);
+
+  color: var(--foreground);
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.resumeButton:hover {
+  border-color: #C084FC;
+  background: rgb(124 58 237 / 15%);
+
+  box-shadow:
+    0 0 16px rgb(139 92 246 / 20%);
+}
+
+
+/* =========================================
+   Celestial Toolbar Divider
+   ========================================= */
+
+.divider {
+  position: relative;
+
+  width: calc(100% - 3rem);
+  max-width: 1280px;
+  height: 1px;
+
+  margin-inline: auto;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(192 132 252 / 20%) 15%,
+    rgb(192 132 252 / 60%) 50%,
+    rgb(192 132 252 / 20%) 85%,
+    transparent
+  );
+}
+
+.dividerStar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  background: #E9A8FF;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(45deg);
+
+  box-shadow:
+    0 0 8px #C084FC,
+    0 0 16px rgb(192 132 252 / 40%);
+}
+
+
+/* =========================================
+   Mobile Navigation
+   ========================================= */
+
+.mobileMenu {
+  display: none;
+  position: relative;
+
+  justify-self: end;
+}
+
+.mobilePanel {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+
+  z-index: 10;
+
+  width: min(280px, calc(100vw - 3rem));
+  padding: 0.75rem;
+
+  border: 1px solid rgb(192 132 252 / 25%);
+  border-radius: var(--radius);
+
+  background: rgb(23 17 36 / 97%);
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 16px 40px rgb(0 0 0 / 40%);
+}
+
+.mobilePanel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.75rem 1rem;
+
+  border-radius: var(--radius);
+
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-size: 0.9rem;
+
+  transition:
+    color 200ms ease,
+    background 200ms ease;
+}
+
+.mobileNavLink:hover,
+.activeMobileNavLink {
+  color: #DDD6FE;
+  background: rgb(139 92 246 / 15%);
+}
+
+.mobileSeparator {
+  height: 1px;
+  margin-block: 0.5rem;
+
+  background: rgb(192 132 252 / 15%);
+}
+
+
+/* =========================================
+   Accessibility
+   ========================================= */
+
+.brand:focus-visible,
+.navLink:focus-visible,
+.resumeButton:focus-visible,
+.mobileNavLink:focus-visible {
+  outline: 2px solid #C084FC;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+/* =========================================
+   Responsive Layout
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .container {
+    gap: 1.25rem;
+  }
+
+  .navigation {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr auto;
+
+    min-height: 72px;
+    padding-inline: 2rem;
+  }
+
+  .navigation,
+  .resumeButton {
+    display: none;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar * {
+    transition: none;
+  }
+}
