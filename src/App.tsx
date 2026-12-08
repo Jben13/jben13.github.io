@@ -1,4 +1,5 @@
 import './App.css';
+import { AboutSection } from './components/sections/AboutSection';
 import { IntroSection } from './components/sections/IntroSection/introSection';
 
 function App() {
@@ -6,6 +7,7 @@ function App() {
     <>
       <div>
         <IntroSection />
+        <AboutSection />
       </div>
     </>
   )

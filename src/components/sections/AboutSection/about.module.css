@@ -1,0 +1,247 @@
+/* ========================================
+   Section
+   ======================================== */
+
+.about {
+  background: radial-gradient(
+    ellipse at 12% 50%,
+    rgb(124 58 237 / 7%),
+    transparent 40%
+  );
+  isolation: isolate;
+  padding-block: clamp(1rem, 3vw, 1rem);
+  position: relative;
+}
+
+.container {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns:
+    minmax(160px, 0.7fr)
+    minmax(0, 3.5fr)
+    minmax(240px, 2fr);
+
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 3rem);
+  box-sizing: border-box;
+}
+
+.starfield {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 30%,
+    #000 100%
+  );
+}
+
+
+/* ========================================
+   Illustration
+   ======================================== */
+
+.illustration {
+  align-items: center;
+  display: flex;
+  isolation: isolate;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.terrarium {
+  display: block;
+  filter: drop-shadow(0 0 16px rgb(168 85 247 / 15%));
+  height: auto;
+  max-width: 280px;
+  object-fit: contain;
+  position: relative;
+  width: 100%;
+}
+
+.illustrationGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 15% -10% 0;
+  background: radial-gradient(
+    ellipse,
+    rgb(168 85 247 / 15%) 0%,
+    rgb(124 58 237 / 7%) 40%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+
+/* ========================================
+   Content
+   ======================================== */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.description {
+  color: var(--accent-foreground, #e9d5ff);
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  gap: 1rem;
+  line-height: 1.8;
+}
+
+.description p {
+  margin: 0;
+}
+
+.description strong {
+  color: #c084fc;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   Highlights
+   ======================================== */
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 2rem;
+  position: relative;
+}
+
+.highlights::before {
+  content: '';
+  inset-block: 0;
+  left: 0;
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(168 85 247 / 40%) 25%,
+    rgb(168 85 247 / 40%) 75%,
+    transparent
+  );
+}
+
+.highlight {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.highlightIcon {
+  color: #c084fc;
+  filter: drop-shadow(0 0 5px rgb(168 85 247 / 35%));
+  flex-shrink: 0;
+  height: 26px;
+  width: 26px;
+}
+
+.highlightContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.highlightTitle {
+  color: var(--accent-foreground, #e9d5ff);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1100px) {
+  .container {
+    grid-template-columns:
+      minmax(140px, 0.6fr)
+      minmax(0, 1.4fr);
+    gap: 2rem;
+  }
+
+  .terrarium {
+    max-width: 240px;
+  }
+
+  .highlights {
+    display: grid;
+    gap: 1.5rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.5rem 0 0;
+  }
+
+  .highlights::before {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(168 85 247 / 40%),
+      transparent
+    );
+  }
+}
+
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 640px) {
+  .about {
+    padding-block: 3rem;
+  }
+
+  .container {
+    gap: 1.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .illustration {
+    order: 2;
+  }
+
+  .content {
+    order: 1;
+  }
+
+  .highlights {
+    gap: 1.25rem;
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    order: 3;
+  }
+
+  .terrarium {
+    max-width: 200px;
+  }
+
+  .description {
+    line-height: 1.7;
+  }
+
+  .highlightIcon {
+    width: 24px;
+    height: 24px;
+  }
+}
