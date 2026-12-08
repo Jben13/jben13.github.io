@@ -1,0 +1,22 @@
+// Backgrounds
+export { default as heroNebula } from './backgrounds/hero-bg.webp';
+export { default as mountainMagic } from './backgrounds/footer-bg.webp';
+export { default as violetNebula } from './backgrounds/violet-nebula-bg.png';
+
+// Decorations
+export { default as floralAccent } from './decorations/floral-accent.webp';
+export { default as celestialRing } from './decorations/celestial-ring.webp';
+export { default as magicDust } from './decorations/magic-dust.webp';
+export { default as celestialDivider } from './decorations/celestial-divider.png';
+export { default as wisteriaLeft } from './decorations/wisteria-left.png';
+export { default as wisteriaRight } from './decorations/wisteria-right.png';
+export { default as crystalTerrarium } from './decorations/crystal-terrarium.png';
+export { default as magicDustTransparent } from './decorations/magic-dust-transparent.png';
+
+// Images
+export { default as chibi } from './images/jben-chibi.png';
+export { default as chibiTransparent } from './images/transparent-chibi.png';
+export { default as jbenChibi } from './images/jben_chibi_transparent.png';
+
+// Icons
+export { default as doubleStar } from './icons/double-star.svg';
