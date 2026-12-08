@@ -1,0 +1,162 @@
+/* ==========================================
+   Starfield
+   ========================================== */
+
+.starfield-glow {
+  background: radial-gradient(
+    ellipse at 75% 30%,
+    color-mix(in srgb, var(--nebula) 25%, transparent),
+    transparent 70%
+  );
+}
+
+.starfield-particle {
+  background: var(--starlight);
+  box-shadow: 0 0 6px var(--magic-glow);
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.celestial-particle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.celestial-star {
+  filter: drop-shadow(0 0 4px var(--magic-glow));
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+
+/* ==========================================
+   Arcane Buttons
+   ========================================== */
+
+.arcane-button {
+  transition:
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.arcane-button-glow {
+  background: linear-gradient(
+    135deg,
+    var(--violet),
+    var(--primary),
+    var(--nebula)
+  );
+
+  color: var(--primary-foreground);
+
+  border: 1px solid
+    color-mix(in srgb, var(--violet-light) 50%, transparent);
+
+  box-shadow:
+    0 0 12px rgb(139 92 246 / 25%),
+    0 0 24px rgb(139 92 246 / 10%);
+}
+
+.arcane-button-glow:not(:disabled):hover {
+  box-shadow:
+    0 0 16px rgb(139 92 246 / 45%),
+    0 0 32px rgb(139 92 246 / 25%);
+
+  transform: translateY(-1px);
+}
+
+.arcane-button-outline {
+  background: color-mix(
+    in srgb,
+    var(--card) 75%,
+    transparent
+  );
+
+  border: 1px solid var(--violet-light);
+  color: var(--lavender);
+}
+
+.arcane-button-outline:not(:disabled):hover {
+  background: var(--accent);
+  color: var(--magic-glow);
+  box-shadow: 0 0 18px rgb(139 92 246 / 20%);
+}
+
+
+/* ==========================================
+   Arcane Cards
+   ========================================== */
+
+.arcane-card {
+  background: linear-gradient(
+    145deg,
+    var(--card),
+    var(--background)
+  );
+
+  border: 1px solid var(--border);
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+.arcane-card:hover {
+  border-color: var(--violet-light);
+
+  box-shadow:
+    0 0 20px rgb(139 92 246 / 15%),
+    0 8px 30px rgb(0 0 0 / 20%);
+
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   Gradient Typography
+   ========================================== */
+
+.arcane-text {
+  background: linear-gradient(
+    135deg,
+    var(--foreground),
+    var(--lavender),
+    var(--violet-light)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+
+/* ==========================================
+   Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield-particle,
+  .celestial-particle {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .arcane-button,
+  .arcane-card {
+    transition: none;
+  }
+
+  .arcane-button:hover,
+  .arcane-card:hover {
+    transform: none;
+  }
+}
