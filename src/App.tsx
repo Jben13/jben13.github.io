@@ -1,10 +1,11 @@
 import './App.css';
+import { IntroSection } from './components/sections/IntroSection/introSection';
 
 function App() {
   return (
     <>
       <div>
-        Hello World
+        <IntroSection />
       </div>
     </>
   )

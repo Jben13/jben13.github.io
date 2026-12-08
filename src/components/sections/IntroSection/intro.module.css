@@ -1,0 +1,455 @@
+/* =========================================
+   introSection Layout
+   ========================================= */
+
+.introSection {
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: flex-start;
+  min-height: 800px;
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  align-items: center;
+  display: grid;
+  flex: 1;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  margin-inline: auto;
+  max-width: 1600px;
+  padding: 0 clamp(1.5rem, 7vw, 3rem) 0;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+/* =========================================
+   Background
+   ========================================= */
+
+.decorations {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.background {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.85;
+  position: absolute;
+  width: 100%;
+}
+
+.backgroundOverlay {
+  background:
+    linear-gradient(
+      to right,
+      rgb(13 10 23 / 65%) 0%,
+      rgb(13 10 23 / 40%) 30%,
+      rgb(13 10 23 / 10%) 55%,
+      transparent 80%
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(13 10 23 / 15%) 0%,
+      transparent 20%,
+      transparent 85%,
+      var(--background) 100%
+    );
+  inset: 0;
+  position: absolute;
+}
+
+.foregroundDecorations {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+/* =========================================
+   Wisteria Decorations
+   ========================================= */
+
+.wisteriaLeft {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+
+  width: clamp(100px, 13vw, 220px);
+
+  opacity: 0.9;
+
+  filter: drop-shadow(
+    0 0 12px rgb(192 132 252 / 15%)
+  );
+}
+
+.wisteriaRight {
+  filter: drop-shadow(0 0 12px rgb(192 132 252 / 20%));
+  opacity: 0.9;
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: clamp(120px, 14vw, 240px);
+}
+
+/* =========================================
+   Intro Content
+   ========================================= */
+.content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: 2rem 4rem;
+  position: relative;
+  text-align: left;
+  z-index: 2;
+}
+
+.headlineWrapper {
+  isolation: isolate;
+  min-width: 0;
+  padding-block: 2rem 2.5rem;
+  position: relative;
+  width: 100%;
+}
+
+.headlineOrbit {
+  height: 110%;
+  left: 48%;
+  opacity: 0.95;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 118%;
+  z-index: 0;
+}
+
+.headline {
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.625rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0;
+  position: relative;
+  text-transform: none;
+  z-index: 1;
+}
+
+.headlineAccent {
+  background: linear-gradient(
+    90deg,
+    #C084FC 0%,
+    #A855F7 25%,
+    #7C3AED 100%
+  );
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.8;
+  margin: 0;
+  max-width: 560px;
+}
+
+.greeting {
+  align-items: baseline;
+  display: flex;
+  flex-direction: row;
+  font-family: var(--font-greeting);
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.greetingIcon {
+  align-self: center;
+  color: #A855F7;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, #A855F7 60%, transparent));
+  flex-shrink: 0;
+  height: 40px;
+  width: 40px;
+}
+
+.greetingIntro {
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+}
+
+.greetingName {
+  background-clip: text;
+  color: #A855F7;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* =========================================
+   Chibi Illustration
+   ========================================= */
+
+.illustration {
+  align-items: flex-end;
+  align-self: end;
+  display: flex;
+  isolation: isolate;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* Ambient purple lighting */
+
+.illustrationGlow {
+  position: absolute;
+  inset: 5% -15% 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    rgb(139 92 246 / 30%),
+    rgb(109 40 217 / 15%) 40%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* Celestial rings */
+
+.celestialOrbit {
+  position: absolute;
+
+  top: 20%;
+  left: 50%;
+
+  width: 125%;
+  height: auto;
+
+  z-index: -1;
+
+  transform: translateX(-50%);
+
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Transparent character illustration */
+
+.chibi {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 115%;
+  max-width: 820px;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(
+    0 0 25px rgb(139 92 246 / 18%)
+  );
+}
+
+/* Lighting beneath the desk */
+
+.deskGlow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  height: 15%;
+  z-index: 0;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(168 85 247 / 25%),
+    transparent 70%
+  );
+
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.celestialOrbit {
+  animation: orbitGlow 6s ease-in-out infinite;
+}
+
+@keyframes orbitGlow {
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestialOrbit {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Bottom Divider
+   ========================================= */
+
+.divider {
+  margin-inline: auto;
+  max-width: 1440px;
+  opacity: 0.85;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .introSection {
+    min-height: auto;
+  }
+
+   .chibi {
+    width: 110%;
+  }
+
+  .celestialOrbit {
+    width: 120%;
+  }
+
+  .container {
+    padding-top: 2rem;
+  }
+
+  .wisteriaLeft,
+  .wisteriaRight {
+    width: 120px;
+  }
+}
+
+/* =========================================
+   Mobile
+   ========================================= */
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+    padding: 2.5rem 1.5rem 0;
+  }
+
+  .content {
+    align-items: center;
+    text-align: center;
+    padding-block: 1rem;
+  }
+
+  .headlineWrapper {
+    padding-block: 1.5rem;
+  }
+
+  .headlineOrbit {
+    inset-inline: -3%;
+    width: 106%;
+    opacity: 0.7;
+  }
+
+  .headlineAccent {
+    display: inline;
+  }
+
+  .headline {
+    font-size: clamp(1.75rem, 6vw, 2.625rem);
+  }
+
+  .greeting {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .greetingIntro {
+    font-size: 1.5rem;
+  }
+
+  .greetingName {
+    font-size: 2.25rem;
+  }
+
+  .greetingIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+
+  .illustration {
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  
+  .chibi {
+    width: 100%;
+  }
+
+  .celestialOrbit {
+    width: 115%;
+    top: 15%;
+  }
+
+  .illustrationGlow {
+    inset: 0;
+  }
+
+  .wisteriaLeft,
+  .wisteriaRight {
+    width: 90px;
+    opacity: 0.65;
+  }
+
+  .background {
+    object-position: 70% bottom;
+  }
+
+  .backgroundOverlay {
+    background: linear-gradient(
+      to bottom,
+      rgb(13 10 23 / 75%) 0%,
+      rgb(13 10 23 / 45%) 40%,
+      transparent 75%,
+      var(--background) 100%
+    );
+  }
+
+  .divider {
+    padding-inline: 0.5rem;
+  }
+}
