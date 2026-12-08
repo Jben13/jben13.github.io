@@ -12,6 +12,7 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/playfair-display";
 @import "@fontsource-variable/lora";
+@import '@fontsource-variable/roboto-serif';
 
 @import "./styles/effects.css";
 
@@ -108,7 +109,7 @@
   --font-sans: "Inter Variable", sans-serif;
   --font-heading: "Cinzel Variable", serif;
   --font-mono: "JetBrains Mono Variable", monospace;
-  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-display: 'Roboto Serif Variable', serif;
   --font-greeting: "Lora Variable", serif;
 
   /* Background and foreground */
