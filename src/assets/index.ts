@@ -2,6 +2,7 @@
 export { default as heroNebula } from './backgrounds/hero-bg.webp';
 export { default as mountainMagic } from './backgrounds/footer-bg.webp';
 export { default as violetNebula } from './backgrounds/violet-nebula-bg.png';
+export { default as armillaryBg } from './backgrounds/celestial-armillary-bg.png';
 
 // Decorations
 export { default as floralAccent } from './decorations/floral-accent.webp';
@@ -12,6 +13,9 @@ export { default as wisteriaLeft } from './decorations/wisteria-left.png';
 export { default as wisteriaRight } from './decorations/wisteria-right.png';
 export { default as crystalTerrarium } from './decorations/crystal-terrarium.png';
 export { default as magicDustTransparent } from './decorations/magic-dust-transparent.png';
+export { default as armillary } from './decorations/enchanted-armillary-sphere.png';
+export { default as celestialTerrarium } from './decorations/celestial-crystal-terrarium.png';
+export { default as enchantedArmillary } from './decorations/enchanted-celestial-armillary.png';
 
 // Images
 export { default as chibi } from './images/jben-chibi.png';
