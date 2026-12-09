@@ -1,0 +1,14 @@
+.star {
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: visible;
+
+  color: var(--star-color, #c4b5fd);
+}
+
+.glow {
+  filter: drop-shadow(
+    0 0 var(--star-glow-radius, 3px)
+    var(--star-glow, #9870ff)
+  );
+}
