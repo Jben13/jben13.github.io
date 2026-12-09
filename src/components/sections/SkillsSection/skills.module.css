@@ -1,0 +1,379 @@
+/* ========================================
+   Section
+   ======================================== */
+
+.section {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3rem, 5vw, 5rem);
+  position: relative;
+}
+.section::before {
+  background:
+  radial-gradient(
+    ellipse at 15% 55%,
+    rgb(126 34 206 / 15%),
+    transparent 45%
+  ),
+  radial-gradient(
+    ellipse at 70% 40%,
+    rgb(76 29 149 / 8%),
+    transparent 55%
+  );
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  opacity: .85;
+}
+.container {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: 1600px;
+  padding-inline: clamp(1.5rem, 5vw, 3rem);
+  width: 100%;
+}
+
+.starfield {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+}
+
+/* ========================================
+   Section Header
+   ======================================== */
+
+.header { 
+  display: flex; 
+  flex-direction: column; 
+  gap: .75rem; 
+  margin-bottom: 1.5rem;
+}
+.description {
+  color: var(--muted-foreground, #b8aec9);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ========================================
+   Observatory Layout
+   ======================================== */
+
+.observatory {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr);
+  isolation: isolate;
+  padding-block: 1.5rem;
+  position: relative;
+}
+
+.armillary {
+  display: block;
+  filter: drop-shadow(
+    0 0 30px rgb(168 85 247 / 15%)
+  );
+  grid-column: 1;
+  grid-row: 1;
+  height: auto;
+  justify-self: center;
+  max-width: 440px;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* ========================================
+   Skill Card
+   ======================================== */
+
+.card {
+  align-items: stretch;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: 260px;
+  min-width: 0;
+  padding: 1.25rem;
+  position: relative;
+  border: 1px solid color-mix(
+    in srgb,
+    var(--accent) 45%,
+    transparent
+  );
+
+  border-radius: 1.5rem;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 115%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      color-mix(in srgb, var(--accent) 3%, transparent) 50%,
+      color-mix(in srgb, var(--accent) 10%, transparent)
+    );
+
+  box-shadow:
+    inset 0 -1px 0
+      color-mix(in srgb, var(--accent) 50%, transparent),
+    inset 0 -8px 24px
+      color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.card::before {
+  content: '';
+  inset: -1rem;
+  opacity: 0.65;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 300ms ease;
+  z-index: -1;
+}
+
+.cardHeader {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  min-height: 84px;
+}
+
+.cardTitle { 
+  font-size: clamp(1rem, 1.4vw, 1.4rem); 
+  line-height: 1.25; 
+  margin: 0; 
+}
+
+.cardContent { 
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .cardTitle {
+    color: var(--accent);
+  }
+}
+
+/* ========================================
+   Card Divider
+   ======================================== */
+
+.cardDivider { 
+  align-items: center; 
+  background: linear-gradient(
+    90deg,
+    rgb(168 85 247 / 35%),
+    rgb(168 85 247 / 10%) 60%,
+    transparent
+  );
+  color: var(--accent);
+  display: flex; 
+  flex-shrink: 0;
+  font-size: .7rem; 
+  gap: 0.35rem; 
+  height: 1px;
+  line-height: 1;
+  margin-block: .25rem 1rem;
+  width: 100%;
+}
+
+.cardDivider::before, .cardDivider::after {
+  background: linear-gradient(90deg, transparent, var(--accent));
+  content: ''; 
+  flex: 1; 
+  height: 1px; 
+}
+
+.cardDivider::after { 
+  transform: rotate(180deg); 
+}
+
+.cardDivider span { 
+  text-shadow:
+    0 0 4px var(--accent),
+    0 0 8px var(--accent);
+}
+
+/* ========================================
+   Skill List
+   ======================================== */
+
+.skillList {
+  align-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   Skill Badge
+   ======================================== */
+
+.skillBadge {
+  align-items: center;
+  border-radius: 999px;
+  color: #f5efff;
+  display: inline-flex;
+  font-size: 0.875rem;
+  font-weight: 400;
+  justify-content: center;
+  line-height: 1.4;
+  max-width: 100%;
+  padding: 0.25rem 0.85rem;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--accent) 40%,
+    transparent
+  );
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 20%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 118%, transparent) 100%
+  );
+
+  box-shadow:
+    inset 0 0 8px
+      color-mix(in srgb, var(--accent) 25%, transparent),
+    inset 0 -1px 3px
+      color-mix(in srgb, var(--accent) 35%, transparent);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .skillBadge:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--accent) 65%,
+      transparent
+    );
+
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 24%, transparent),
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      color-mix(in srgb, var(--accent) 18%, transparent)
+    );
+
+    box-shadow:
+      inset 0 0 8px
+        color-mix(in srgb, var(--accent) 20%, transparent),
+      0 0 12px
+        color-mix(in srgb, var(--accent) 25%, transparent);
+
+    transform: translateY(-1px);
+  }
+}
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .observatory {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      minmax(0, 2fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .observatory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .armillary {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 300px;
+  }
+
+  .grid {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 2rem;
+  }
+}
+
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 600px) {
+  .section {
+    padding-block: 3rem;
+  }
+
+  .armillary {
+    max-width: 240px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .card {
+    min-height: auto;
+    padding: 0.5rem;
+  }
+}
+
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .cardTitle,
+  .skillBadge,
+  .skillBadge:hover {
+    transition: none;
+  }
+}

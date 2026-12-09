@@ -1,0 +1,185 @@
+
+.container {
+  --celestial-color: #c084fc;
+  --celestial-size: 96px;
+
+  aspect-ratio: 1;
+  color: var(--celestial-color);
+  display: grid;
+  flex-shrink: 0;
+  height: var(--celestial-size);
+  isolation: isolate;
+  place-items: center;
+  position: relative;
+  transition: transform 300ms ease;
+  width: var(--celestial-size);
+}
+
+/* ========================================
+   Icon and Halo
+   ======================================== */
+
+.halo {
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle closest-side,
+    transparent 35%,
+    color-mix(
+      in srgb,
+      var(--celestial-color) 12%,
+      transparent
+    ) 55%,
+    color-mix(
+      in srgb,
+      var(--celestial-color) 4%,
+      transparent
+    ) 72%,
+    transparent 90%
+  );
+
+  filter: blur(6px);
+  opacity: 0.7;
+
+  transition: opacity 300ms ease;
+}
+
+.celestialRing {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.ringGlow {
+  fill: none;
+  filter: blur(4px);
+  opacity: 0.55;
+  stroke-width: 5;
+  stroke: currentColor;
+  transition: opacity 300ms ease;
+}
+
+.primaryRing {
+  fill: none;
+  opacity: 0.85;
+  stroke-width: 0.85;
+  stroke: currentColor;
+  filter: drop-shadow(
+    0 0 2px var(--celestial-color)
+  );
+}
+
+.secondaryRing {
+  fill: none;
+  opacity: 0.3;
+  stroke-width: 0.4;
+  stroke: currentColor;
+}
+
+.particles {
+  fill: currentColor;
+
+  filter: drop-shadow(
+    0 0 1.5px var(--celestial-color)
+  );
+
+  transition: opacity 300ms ease;
+}
+
+.star {
+  animation: twinkle 4s ease-in-out infinite;
+  fill: #fff5ff;
+  stroke: currentColor;
+  stroke-width: 0.5;
+
+  filter:
+    drop-shadow(0 0 2px var(--celestial-color))
+    drop-shadow(0 0 5px var(--celestial-color));
+}
+
+.icon {
+  color: var(--celestial-color);
+  height: 34%;
+  position: relative;
+  transition: filter 300ms ease;
+  width: 34%;
+  z-index: 1;
+
+  filter:
+    drop-shadow(0 0 3px var(--celestial-color))
+    drop-shadow(0 0 7px
+      color-mix(
+        in srgb,
+        var(--celestial-color) 45%,
+        transparent
+      )
+    );
+}
+
+/* ========================================
+   Hover Effects
+   ======================================== */
+
+.container:hover {
+  transform: scale(1.06);
+}
+
+.container:hover .halo {
+  opacity: 1;
+}
+
+.container:hover .ringGlow {
+  opacity: 0.75;
+}
+
+.container:hover .icon {
+  filter:
+    drop-shadow(0 0 5px var(--celestial-color))
+    drop-shadow(0 0 10px var(--celestial-color));
+}
+
+/* ========================================
+   Subtle star animation
+   ======================================== */
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .halo,
+  .ringGlow,
+  .particles,
+  .icon {
+    transition: none;
+  }
+
+  .star {
+    animation: none;
+    opacity: 1;
+  }
+
+  .container:hover {
+    transform: none;
+  }
+}
