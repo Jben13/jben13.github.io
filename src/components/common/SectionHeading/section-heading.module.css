@@ -1,0 +1,77 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: var(--foreground, #f5f3ff);
+}
+
+.decoration {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 24px;
+}
+
+.star {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  filter: drop-shadow(0 0 6px #a855f7);
+}
+
+.star::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: #ddd6fe;
+
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+}
+
+.lineRight {
+  flex: 1;
+  height: 1px;
+  margin-left: 4px;
+  background: linear-gradient(
+    90deg,
+    #c084fc 0%,
+    rgb(168 85 247 / 40%) 45%,
+    transparent 100%
+  );
+}
+
+.lineLeft {
+  flex: 1;
+  height: 1px;
+  margin-right: 4px;
+  background: linear-gradient(
+    270deg,
+    #c084fc 0%,
+    rgb(168 85 247 / 40%) 45%,
+    transparent 100%
+  );
+}
