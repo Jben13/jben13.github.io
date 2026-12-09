@@ -1,6 +1,7 @@
 import './App.css';
 import { AboutSection } from './components/sections/AboutSection';
 import { IntroSection } from './components/sections/IntroSection/introSection';
+import { SkillsSection } from './components/sections/SkillsSection';
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <div>
         <IntroSection />
         <AboutSection />
+        <SkillsSection />
       </div>
     </>
   )
