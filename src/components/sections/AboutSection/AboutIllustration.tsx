@@ -1,4 +1,4 @@
-import { crystalTerrarium } from '@/assets';
+import { celestialTerrarium } from '@/assets';
 import styles from './about.module.css';
 
 export function AboutIllustration() {
@@ -6,7 +6,7 @@ export function AboutIllustration() {
     <div className={styles.illustration} aria-hidden="true">
       <div className={styles.illustrationGlow} />
       <img
-        src={crystalTerrarium}
+        src={celestialTerrarium}
         className={styles.terrarium}
         alt=""
         loading="lazy"
