@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react';
+import { ArcaneButton } from '@/components/common/ArcaneButton';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { CONTACT_INFO } from './contact.constants';
 import styles from './contact.module.css';
@@ -10,18 +10,7 @@ export function ContactActions() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-4">
         {email && (
-           <a
-            href={`mailto:${email}`}
-            className="
-              arcane-button arcane-button-glow
-              inline-flex h-11 items-center justify-center
-              gap-2 rounded-full px-5
-              text-sm font-medium
-            "
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            Get in Touch
-          </a>
+          <ArcaneButton icon="mail">Get in Touch</ArcaneButton>
         )}
       </div>
       <div className={styles.socialLinks}>
