@@ -3,24 +3,25 @@
    ========================================= */
 
 .toolbar {
-  position: relative;
-  z-index: 2;
-
-  width: 100%;
+  --wisteria-clearance: clamp(80px, 12vw, 200px);
 
   background: linear-gradient(to bottom, rgb(13 10 23 / 35%), transparent);
+  position: relative;
+  width: 100%;
+  z-index: 2;
 }
 
 .container {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 2rem;
-  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(1rem, 2vw, 2rem);
+  grid-template-columns: 1fr auto 1fr;
+  margin-inline: auto;
   max-width: 1440px;
   min-height: 88px;
-  margin-inline: auto;
-  padding-inline: clamp(1.5rem, 5vw, 5rem);
+  padding-inline: 1rem;
+  width: calc(100% - var(--wisteria-clearance) * 2);
 }
 
 /* =========================================
@@ -243,29 +244,55 @@
 }
 
 /* =========================================
-   Tablet
+   Small Desktop
    ========================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1600px) {
   .container {
-    gap: 1.25rem;
-    padding-inline: clamp(1.5rem, 8vw, 3rem);
+    gap: 1.5rem;
   }
 
   .navigation {
-    gap: 1rem;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
   }
 }
 
 /* =========================================
-   Mobile
+   Tablet
    ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .toolbar {
+    --wisteria-clearance: clamp(64px, 10vw, 120px);
+  }
+
+  .container {
+    gap: 1rem;
+    min-height: 80px;
+  }
+
+  .navigation {
+    gap: 0.875rem;
+  }
+
+  .brandName {
+    font-size: 1.25rem;
+  }
+
+  .brandIcon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* =========================================
+   Compact Navigation
+   ========================================= */
+
+@media (max-width: 1100px) {
   .container {
     grid-template-columns: 1fr auto;
-    min-height: 72px;
-    padding-inline: clamp(3rem, 5vw, 3.5rem);
+    min-height: 76px;
   }
 
   .navigation,
@@ -275,6 +302,21 @@
 
   .mobileMenu {
     display: block;
+  }
+}
+
+/* =========================================
+   Mobile
+   ========================================= */
+
+@media (max-width: 768px) {
+  .toolbar {
+    --wisteria-clearance: clamp(40px, 8vw, 64px);
+  }
+
+  .container {
+    min-height: 72px;
+    padding-inline: 0.5rem;
   }
 }
 
