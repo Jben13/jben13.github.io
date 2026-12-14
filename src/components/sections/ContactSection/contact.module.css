@@ -54,19 +54,13 @@
   text-align: center;
 }
 
-.heading {
-  margin: 0;
+.headingContainer {
+  width: 100%;
+  min-width: 0;
+}
 
-  color: var(--foreground, #f5f3ff);
-
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1.2;
-
-  letter-spacing: -0.025em;
-
-  text-shadow: 0 0 25px rgb(167 139 250 / 15%);
+.headingContainer h2 {
+  text-wrap: balance;
 }
 
 .description {
@@ -90,53 +84,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  gap: 1.75rem;
+  gap: 1.25rem;
   margin-top: 0.5rem;
-}
-
-.contactButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 0.75rem;
-
-  box-sizing: border-box;
-  min-width: 220px;
-  min-height: 50px;
-
-  padding: 0.875rem 2rem;
-
-  border: 1px solid rgb(192 132 252 / 55%);
-  border-radius: 999px;
-
-  background: linear-gradient(110deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
-
-  color: #fff;
-
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  box-shadow:
-    0 0 24px rgb(124 58 237 / 20%),
-    inset 0 1px 0 rgb(255 255 255 / 15%);
-
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
-}
-
-.contactButton:hover {
-  transform: translateY(-2px);
-
-  border-color: #d8b4fe;
-
-  box-shadow:
-    0 0 32px rgb(124 58 237 / 40%),
-    inset 0 1px 0 rgb(255 255 255 / 20%);
 }
 
 /* ========================================
@@ -147,48 +96,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .socialLink {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  gap: 0.625rem;
+  width: 44px;
+  height: 44px;
 
-  color: #fff;
+  border-radius: 50%;
 
-  font-size: 0.9375rem;
-  font-weight: 500;
+  color: #e4dced;
   text-decoration: none;
-
-  transition: color 200ms ease;
-}
-
-.socialLink svg {
-  color: #fff;
 
   transition:
     color 200ms ease,
-    filter 200ms ease;
+    filter 200ms ease,
+    background 200ms ease;
 }
 
 .socialLink:hover {
-  color: #f5f3ff;
-}
-
-.socialLink:hover svg {
   color: #e9d5ff;
-
+  background: rgb(192 132 252 / 8%);
   filter: drop-shadow(0 0 8px rgb(192 132 252 / 50%));
 }
 
-.socialDivider {
-  width: 1px;
-  height: 24px;
-  background: transparent;
+.socialLink:focus-visible {
+  outline: 2px solid var(--contact-accent);
+  outline-offset: 4px;
 }
 
 /* ========================================
@@ -242,44 +180,96 @@
 }
 
 /* ========================================
-   Responsive
+   Responsive — Tablet
    ======================================== */
 
 @media (max-width: 768px) {
   .section {
     min-height: 440px;
-    padding-block: 5rem 4rem;
-    --contact-fade-top: 24%;
+    padding-block: 3.5rem 4rem;
+
+    --contact-fade-top: 18%;
+    --contact-fade-bottom: 12%;
+  }
+
+  .container {
+    padding-inline: 2rem;
   }
 
   .content {
     gap: 1.25rem;
+    max-width: 540px;
   }
 
   .backgroundImage {
+    object-fit: cover;
     object-position: center bottom;
   }
-}
 
-@media (max-width: 480px) {
-  .section {
-    min-height: 400px;
+  .backgroundOverlay {
+    background: linear-gradient(
+      to bottom,
+      var(--contact-background) 0%,
+      rgb(15 12 25 / 75%) 20%,
+      rgb(15 12 25 / 55%) 50%,
+      rgb(15 12 25 / 25%) 80%,
+      var(--contact-background) 100%
+    );
   }
 
-  .heading {
-    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  .headingContainer h2 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    line-height: 1.2;
   }
 
   .description {
-    font-size: 0.9375rem;
+    max-width: 440px;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: balance;
   }
 
-  .contactButton {
-    min-width: 200px;
+  .actions {
+    gap: 1rem;
+  }
+}
+
+/* ========================================
+   Responsive — Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+  .section {
+    min-height: 420px;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .container {
+    padding-inline: 1.5rem;
+  }
+
+  .content {
+    gap: 1rem;
+  }
+
+  .headingContainer h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .description {
+    max-width: 340px;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
 
   .socialLinks {
-    gap: 1.25rem;
+    gap: 1rem;
+  }
+
+  .backgroundImage {
+    object-position: 50% 100%;
   }
 }
 

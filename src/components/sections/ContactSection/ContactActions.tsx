@@ -13,7 +13,7 @@ export function ContactActions() {
       </div>
       <div className={styles.socialLinks}>
         {github && (
-          <a href={github} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+          <a href={github} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="GitHub">
             <FaGithub size={22} aria-hidden="true" />
           </a>
         )}
@@ -24,6 +24,7 @@ export function ContactActions() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.socialLink}
+            aria-label="LinkedIn"
           >
             <FaLinkedin size={22} aria-hidden="true" />
           </a>

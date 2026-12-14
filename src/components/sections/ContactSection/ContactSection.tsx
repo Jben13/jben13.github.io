@@ -11,9 +11,11 @@ export function ContactSection() {
 
       <div className={styles.container}>
         <div className={styles.content}>
-          <SectionHeading id="contact-heading" doubleLine>
-            Let's build something together.
-          </SectionHeading>
+          <div className={styles.headingContainer}>
+            <SectionHeading id="contact-heading" doubleLine>
+              Let's build something together.
+            </SectionHeading>
+          </div>
 
           <p className={styles.description}>
             I'm always interested in new opportunities, meaningful projects, and connecting with
