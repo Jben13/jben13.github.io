@@ -19,10 +19,6 @@ export function SkillsSection() {
           <SectionHeading id="skills-heading">
             Technical Skills
           </SectionHeading>
-          <p className={styles.description}>
-            The languages, frameworks, and tools
-            behind the software I build.
-          </p>
         </div>
         <Starfield className={styles.starfield} density={80}/>
         <div className={styles.observatory}>

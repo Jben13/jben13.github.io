@@ -56,13 +56,6 @@
   gap: .75rem; 
   margin-bottom: 1.5rem;
 }
-.description {
-  color: var(--muted-foreground, #b8aec9);
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.7;
-  margin: 0;
-}
 
 /* ========================================
    Observatory Layout
@@ -308,7 +301,7 @@
    Tablet
    ======================================== */
 
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
   .observatory {
     grid-template-columns:
       minmax(220px, 1fr)
@@ -344,7 +337,7 @@
    Mobile
    ======================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .section {
     padding-block: 3rem;
   }

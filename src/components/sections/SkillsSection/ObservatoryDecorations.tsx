@@ -1,4 +1,4 @@
-import { enchantedArmillary } from '@/assets';
+import { armillary } from '@/assets';
 
 import styles from './skills.module.css';
 
@@ -7,7 +7,7 @@ export function ObservatoryDecorations() {
     <>
       <img
         className={styles.armillary}
-        src={enchantedArmillary}
+        src={armillary}
         alt=""
         aria-hidden="true"
         decoding="async"
