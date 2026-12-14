@@ -71,9 +71,7 @@ export function ArcaneButton({
         className,
       )}
     >
-      {showIcon && (
-        <Icon aria-hidden="true" className="size-4 shrink-0" />
-      )}
+      {showIcon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
       {children}
     </Button>
   );

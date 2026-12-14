@@ -1,4 +1,3 @@
-
 export const navigationItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
@@ -8,5 +7,4 @@ export const navigationItems = [
   { label: 'Contact', href: '#contact' },
 ] as const;
 
-export const resumeUrl =
-  `${import.meta.env.BASE_URL}resume.pdf`;
+export const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;

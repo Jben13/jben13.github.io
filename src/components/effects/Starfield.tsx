@@ -1,4 +1,3 @@
-
 import { cn } from '@/lib/utils';
 
 interface StarfieldProps {
@@ -6,10 +5,7 @@ interface StarfieldProps {
   density?: number;
 }
 
-export function Starfield({
-  className,
-  density = 60,
-}: StarfieldProps) {
+export function Starfield({ className, density = 60 }: StarfieldProps) {
   const stars = Array.from({ length: density }, (_, index) => ({
     x: (index * 73.39) % 100,
     y: (index * 37.87) % 100,
@@ -21,10 +17,7 @@ export function Starfield({
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden',
-        className,
-      )}
+      className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}
     >
       <div className="starfield-glow absolute inset-0" />
 

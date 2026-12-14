@@ -18,28 +18,18 @@ export function Footer() {
             <span>JBEN13</span>
           </a>
 
-          <p className={styles.copyright}>
-            © {year} Jessica Benjamin
-          </p>
+          <p className={styles.copyright}>© {year} Jessica Benjamin</p>
         </div>
 
         <div className={styles.credit}>
           <p className={styles.tagline}>
-            Designed & developed with a little{' '}
-            <span>magic.</span>
+            Designed & developed with a little <span>magic.</span>
           </p>
 
-          <p className={styles.technologies}>
-            React · TypeScript · Vite
-          </p>
+          <p className={styles.technologies}>React · TypeScript · Vite</p>
         </div>
 
-        <a
-          href="#home"
-          className={styles.backToTop}
-          aria-label="Back to top"
-          title="Back to top"
-        >
+        <a href="#home" className={styles.backToTop} aria-label="Back to top" title="Back to top">
           <ArrowUp size={20} aria-hidden="true" />
         </a>
       </div>

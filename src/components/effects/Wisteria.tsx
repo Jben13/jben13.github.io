@@ -1,4 +1,3 @@
-
 import { wisteriaLeft, wisteriaRight } from '@/assets';
 import { cn } from '@/lib/utils';
 
@@ -7,10 +6,7 @@ interface WisteriaProps {
   className?: string;
 }
 
-export function Wisteria({
-  side = 'left',
-  className,
-}: WisteriaProps) {
+export function Wisteria({ side = 'left', className }: WisteriaProps) {
   return (
     <img
       src={side === 'left' ? wisteriaLeft : wisteriaRight}

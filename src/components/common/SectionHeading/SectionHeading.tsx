@@ -16,33 +16,25 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   if (doubleLine) {
     return (
-      <div
-      className={[styles.heading, className]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      <div className={styles.decoration} aria-hidden="true">
-        <span className={styles.lineLeft} />
-        <span className={styles.star} />
-      </div>  
+      <div className={[styles.heading, className].filter(Boolean).join(' ')}>
+        <div className={styles.decoration} aria-hidden="true">
+          <span className={styles.lineLeft} />
+          <span className={styles.star} />
+        </div>
 
-      <h2 id={id} className={styles.title}>
-        {children}
-      </h2>
+        <h2 id={id} className={styles.title}>
+          {children}
+        </h2>
 
-      <div className={styles.decoration} aria-hidden="true">
-        <span className={styles.star} />
-        <span className={styles.lineRight} />
+        <div className={styles.decoration} aria-hidden="true">
+          <span className={styles.star} />
+          <span className={styles.lineRight} />
+        </div>
       </div>
-    </div>
     );
   }
   return (
-    <div
-      className={[styles.heading, className]
-        .filter(Boolean)
-        .join(' ')}
-    >
+    <div className={[styles.heading, className].filter(Boolean).join(' ')}>
       <h2 id={id} className={styles.title}>
         {children}
       </h2>

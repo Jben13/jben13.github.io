@@ -8,7 +8,8 @@ export const PROFILE_INFO = {
   linkedin: 'https://www.linkedin.com/in/jessicabenjamin13/',
   resume: `${import.meta.env.BASE_URL}resume.pdf`,
   intro: 'I build scalable applications, reusable systems, and thoughtful user experiences.',
-  summary: 'Software engineer with 8+ years of experience building enterprise web applications. I enjoy solving complex product challenges, designing maintainable systems, and collaborating across engineering, product, and design.',
+  summary:
+    'Software engineer with 8+ years of experience building enterprise web applications. I enjoy solving complex product challenges, designing maintainable systems, and collaborating across engineering, product, and design.',
 };
 
 export const navigation = [

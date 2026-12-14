@@ -27,9 +27,7 @@
   fill: none;
   stroke-width: 1.5px;
 
-  filter:
-    drop-shadow(0 0 2px #b794ff)
-    drop-shadow(0 0 5px #8b5cf6);
+  filter: drop-shadow(0 0 2px #b794ff) drop-shadow(0 0 5px #8b5cf6);
 }
 
 .trailParticles {
@@ -41,7 +39,5 @@
 .trailStars {
   fill: #e5d5ff;
 
-  filter:
-    drop-shadow(0 0 2px #c4a5ff)
-    drop-shadow(0 0 4px #9870ff);
+  filter: drop-shadow(0 0 2px #c4a5ff) drop-shadow(0 0 4px #9870ff);
 }

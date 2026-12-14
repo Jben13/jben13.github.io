@@ -4,16 +4,12 @@ import styles from './celestialTrail.module.css';
 
 const PARTICLE_COUNT = 80;
 
-const PARTICLES = Array.from(
-  { length: PARTICLE_COUNT },
-  (_, index) => ({
-    x: 20 + Math.sin(index * 19.13) *
-      (3 + (index % 10)),
-    y: (index * 31.73) % 200,
-    radius: index % 7 === 0 ? 1 : 0.45,
-    opacity: 0.2 + (index % 7) * 0.1,
-  }),
-);
+const PARTICLES = Array.from({ length: PARTICLE_COUNT }, (_, index) => ({
+  x: 20 + Math.sin(index * 19.13) * (3 + (index % 10)),
+  y: (index * 31.73) % 200,
+  radius: index % 7 === 0 ? 1 : 0.45,
+  opacity: 0.2 + (index % 7) * 0.1,
+}));
 
 const STARS = [
   { x: 17, y: 22, size: 3 },
@@ -36,13 +32,7 @@ export function CelestialTrail() {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient
-          id={gradientId}
-          x1="0%"
-          y1="0%"
-          x2="0%"
-          y2="100%"
-        >
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#c4a5ff" />
           <stop offset="25%" stopColor="#7952ce" />
           <stop offset="50%" stopColor="#b794ff" />
@@ -52,10 +42,7 @@ export function CelestialTrail() {
       </defs>
 
       {/* Soft outer aura */}
-      <path
-        d="M20 0 V200"
-        className={styles.trailAura}
-      />
+      <path d="M20 0 V200" className={styles.trailAura} />
 
       {/* Main celestial line */}
       <path
@@ -83,9 +70,7 @@ export function CelestialTrail() {
         {STARS.map(({ x, y, size }, index) => (
           <path
             key={index}
-            transform={
-              `translate(${x} ${y}) scale(${size / 4})`
-            }
+            transform={`translate(${x} ${y}) scale(${size / 4})`}
             d="
               M0 -4
               Q0.8 -0.8 4 0

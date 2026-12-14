@@ -1,4 +1,3 @@
-
 import { cn } from '@/lib/utils';
 
 import { navigationItems } from './toolbar.constants';
@@ -8,14 +7,9 @@ interface ToolbarNavigationProps {
   activeSection: string;
 }
 
-export function ToolbarNavigation({
-  activeSection,
-}: ToolbarNavigationProps) {
+export function ToolbarNavigation({ activeSection }: ToolbarNavigationProps) {
   return (
-    <nav
-      className={styles.navigation}
-      aria-label="Primary navigation"
-    >
+    <nav className={styles.navigation} aria-label="Primary navigation">
       {navigationItems.map(({ label, href }) => {
         const isActive = activeSection === href;
 
@@ -23,13 +17,8 @@ export function ToolbarNavigation({
           <a
             key={href}
             href={href}
-            aria-current={
-              isActive ? 'location' : undefined
-            }
-            className={cn(
-              styles.navLink,
-              isActive && styles.activeNavLink,
-            )}
+            aria-current={isActive ? 'location' : undefined}
+            className={cn(styles.navLink, isActive && styles.activeNavLink)}
           >
             {label}
           </a>

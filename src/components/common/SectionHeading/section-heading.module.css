@@ -40,38 +40,19 @@
 
   background: #ddd6fe;
 
-  clip-path: polygon(
-    50% 0%,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0% 50%,
-    38% 38%
-  );
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
 }
 
 .lineRight {
   flex: 1;
   height: 1px;
   margin-left: 4px;
-  background: linear-gradient(
-    90deg,
-    #c084fc 0%,
-    rgb(168 85 247 / 40%) 45%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, #c084fc 0%, rgb(168 85 247 / 40%) 45%, transparent 100%);
 }
 
 .lineLeft {
   flex: 1;
   height: 1px;
   margin-right: 4px;
-  background: linear-gradient(
-    270deg,
-    #c084fc 0%,
-    rgb(168 85 247 / 40%) 45%,
-    transparent 100%
-  );
+  background: linear-gradient(270deg, #c084fc 0%, rgb(168 85 247 / 40%) 45%, transparent 100%);
 }

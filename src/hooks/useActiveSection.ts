@@ -1,18 +1,12 @@
-
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(
-  sectionIds: readonly string[],
-) {
-  const [activeSection, setActiveSection] =
-    useState('#home');
+export function useActiveSection(sectionIds: readonly string[]) {
+  const [activeSection, setActiveSection] = useState('#home');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find(
-          (entry) => entry.isIntersecting,
-        );
+        const visible = entries.find((entry) => entry.isIntersecting);
 
         if (visible) {
           setActiveSection(`#${visible.target.id}`);

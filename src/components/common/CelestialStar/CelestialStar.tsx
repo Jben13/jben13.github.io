@@ -2,18 +2,12 @@ import { useId, type SVGProps } from 'react';
 
 import styles from './celestialStar.module.css';
 
-interface CelestialStarProps
-  extends SVGProps<SVGSVGElement> {
+interface CelestialStarProps extends SVGProps<SVGSVGElement> {
   size?: number;
   glow?: boolean;
 }
 
-export function CelestialStar({
-  size = 24,
-  glow = true,
-  className,
-  ...props
-}: CelestialStarProps) {
+export function CelestialStar({ size = 24, glow = true, className, ...props }: CelestialStarProps) {
   const gradientId = useId();
 
   return (
@@ -23,35 +17,14 @@ export function CelestialStar({
       height={size}
       viewBox="0 0 32 32"
       aria-hidden="true"
-      className={[
-        styles.star,
-        glow && styles.glow,
-        className,
-      ].filter(Boolean).join(' ')}
+      className={[styles.star, glow && styles.glow, className].filter(Boolean).join(' ')}
     >
       <defs>
-        <radialGradient
-          id={gradientId}
-          cx="50%"
-          cy="50%"
-          r="50%"
-        >
-          <stop
-            offset="0%"
-            stopColor="var(--star-core, #ffffff)"
-          />
-          <stop
-            offset="10%"
-            stopColor="var(--star-core, #ffffff)"
-          />
-          <stop
-            offset="55%"
-            stopColor="var(--star-color, #a78bfa)"
-          />
-          <stop
-            offset="100%"
-            stopColor="var(--star-edge, #7c3aed)"
-          />
+        <radialGradient id={gradientId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--star-core, #ffffff)" />
+          <stop offset="10%" stopColor="var(--star-core, #ffffff)" />
+          <stop offset="55%" stopColor="var(--star-color, #a78bfa)" />
+          <stop offset="100%" stopColor="var(--star-edge, #7c3aed)" />
         </radialGradient>
       </defs>
 

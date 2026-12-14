@@ -48,9 +48,7 @@
 .logo svg {
   color: #c084fc;
 
-  filter: drop-shadow(
-    0 0 6px rgb(192 132 252 / 30%)
-  );
+  filter: drop-shadow(0 0 6px rgb(192 132 252 / 30%));
 }
 
 .copyright,

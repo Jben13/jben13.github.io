@@ -1,4 +1,3 @@
-
 import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -40,10 +39,7 @@ export function ProjectCard({
         className,
       )}
     >
-      <Starfield
-        density={20}
-        className="opacity-30"
-      />
+      <Starfield density={20} className="opacity-30" />
 
       <CardHeader className="relative">
         <div
@@ -56,22 +52,15 @@ export function ProjectCard({
           <Icon aria-hidden="true" className="size-6" />
         </div>
 
-        <CardTitle className="font-heading text-xl">
-          {title}
-        </CardTitle>
+        <CardTitle className="font-heading text-xl">{title}</CardTitle>
 
-        <CardDescription>
-          {description}
-        </CardDescription>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
 
       <CardContent className="relative flex-1">
         <div className="flex flex-wrap gap-2">
           {technologies.map((technology) => (
-            <Badge
-              key={technology}
-              variant="secondary"
-            >
+            <Badge key={technology} variant="secondary">
               {technology}
             </Badge>
           ))}
@@ -89,7 +78,6 @@ export function ProjectCard({
             "
           >
             Explore project
-
             <ArrowUpRight
               aria-hidden="true"
               className="

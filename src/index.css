@@ -1,24 +1,22 @@
-
 /* ==================================================
    Imports
    ================================================== */
 
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/inter/wght-italic.css";
-@import "@fontsource-variable/cinzel";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/playfair-display";
-@import "@fontsource-variable/lora";
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
+@import '@fontsource-variable/cinzel';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/lora';
 @import '@fontsource-variable/roboto-serif';
 
-@import "./styles/effects.css";
+@import './styles/effects.css';
 
 @custom-variant dark (&:is(.dark *));
-
 
 /* ==================================================
    Arcane Violet — Design Tokens
@@ -100,18 +98,17 @@
   --sidebar-ring: #c084fc;
 }
 
-
 /* ==================================================
    Tailwind Theme
    ================================================== */
 
 @theme inline {
   /* Typography */
-  --font-sans: "Inter Variable", sans-serif;
-  --font-heading: "Cinzel Variable", serif;
-  --font-mono: "JetBrains Mono Variable", monospace;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-heading: 'Cinzel Variable', serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
   --font-display: 'Roboto Serif Variable', serif;
-  --font-greeting: "Lora Variable", serif;
+  --font-greeting: 'Lora Variable', serif;
 
   /* Background and foreground */
   --color-background: var(--background);
@@ -191,7 +188,6 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
-
 
 /* ==================================================
    Global Base Styles

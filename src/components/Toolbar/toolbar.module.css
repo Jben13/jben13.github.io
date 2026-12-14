@@ -1,4 +1,3 @@
-
 /* =========================================
    Toolbar Layout
    ========================================= */
@@ -9,11 +8,7 @@
 
   width: 100%;
 
-  background: linear-gradient(
-    to bottom,
-    rgb(13 10 23 / 35%),
-    transparent
-  );
+  background: linear-gradient(to bottom, rgb(13 10 23 / 35%), transparent);
 }
 
 .container {
@@ -27,7 +22,6 @@
   margin-inline: auto;
   padding-inline: clamp(1.5rem, 5vw, 5rem);
 }
-
 
 /* =========================================
    Personal Brand
@@ -44,21 +38,20 @@
 }
 
 .brand:hover {
-  color: #C084FC;
+  color: #c084fc;
 }
 
 .brandIcon {
   width: 28px;
   height: 28px;
-  color: #D946EF;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, #D946EF 60%, transparent));
+  color: #d946ef;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, #d946ef 60%, transparent));
 }
 
 .brandName {
   font-family: var(--font-heading, Georgia, serif);
   font-size: 1.5rem;
 }
-
 
 /* =========================================
    Desktop Navigation
@@ -92,12 +85,7 @@
 
   height: 1px;
 
-  background: linear-gradient(
-    to right,
-    transparent,
-    #C084FC,
-    transparent
-  );
+  background: linear-gradient(to right, transparent, #c084fc, transparent);
 
   opacity: 0;
   transform: scaleX(0.4);
@@ -108,11 +96,11 @@
 }
 
 .navLink:hover {
-  color: #E9A8FF;
+  color: #e9a8ff;
 }
 
 .activeNavLink {
-  color: #C084FC;
+  color: #c084fc;
 }
 
 .navLink:hover::after,
@@ -120,7 +108,6 @@
   opacity: 1;
   transform: scaleX(1);
 }
-
 
 /* =========================================
    Résumé Button
@@ -155,13 +142,11 @@
 }
 
 .resumeButton:hover {
-  border-color: #C084FC;
+  border-color: #c084fc;
   background: rgb(124 58 237 / 15%);
 
-  box-shadow:
-    0 0 16px rgb(139 92 246 / 20%);
+  box-shadow: 0 0 16px rgb(139 92 246 / 20%);
 }
-
 
 /* =========================================
    Celestial Toolbar Divider
@@ -172,7 +157,6 @@
   align-items: center;
   flex: 1;
   min-width: 24px;
-
 }
 
 .star {
@@ -192,44 +176,24 @@
 
   background: #c4b5fd;
 
-  clip-path: polygon(
-    50% 0%,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0% 50%,
-    38% 38%
-  );
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
 }
 
 .lineRight {
   flex: 1;
   height: 2px;
   margin-left: 4px;
-  background: linear-gradient(
-    90deg,
-    #c084fc 0%,
-    rgb(168 85 247 / 40%) 45%,
-    transparent 100%
-  );
-  border-radius:  5px 0 0 5px; 
+  background: linear-gradient(90deg, #c084fc 0%, rgb(168 85 247 / 40%) 45%, transparent 100%);
+  border-radius: 5px 0 0 5px;
 }
 
 .lineLeft {
   flex: 1;
   height: 2px;
   margin-right: 4px;
-  background: linear-gradient(
-    270deg,
-    #c084fc 0%,
-    rgb(168 85 247 / 40%) 45%,
-    transparent 100%
-  );
-  border-radius: 0 5px 5px 0; 
+  background: linear-gradient(270deg, #c084fc 0%, rgb(168 85 247 / 40%) 45%, transparent 100%);
+  border-radius: 0 5px 5px 0;
 }
-
 
 /* =========================================
    Mobile Navigation
@@ -258,8 +222,7 @@
 
   backdrop-filter: blur(20px);
 
-  box-shadow:
-    0 16px 40px rgb(0 0 0 / 40%);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
 }
 
 .mobilePanel:not([hidden]) {
@@ -288,7 +251,7 @@
 
 .mobileNavLink:hover,
 .activeMobileNavLink {
-  color: #DDD6FE;
+  color: #ddd6fe;
   background: rgb(139 92 246 / 15%);
 }
 
@@ -303,11 +266,10 @@
 .navLink:focus-visible,
 .resumeButton:focus-visible,
 .mobileNavLink:focus-visible {
-  outline: 2px solid #C084FC;
+  outline: 2px solid #c084fc;
   outline-offset: 4px;
   border-radius: 4px;
 }
-
 
 /* =========================================
    Tablet

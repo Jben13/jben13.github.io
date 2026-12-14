@@ -55,17 +55,9 @@ const STARS = [
   { angle: 350, size: 1.3 },
 ];
 
-const toRadians = (degrees: number) =>
-  (degrees * Math.PI) / 180;
+const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-function getOrbitPoint(
-  angle: number,
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-  offset = 0,
-) {
+function getOrbitPoint(angle: number, cx: number, cy: number, rx: number, ry: number, offset = 0) {
   const radians = toRadians(angle);
 
   const cos = Math.cos(radians);
@@ -83,39 +75,21 @@ function getOrbitPoint(
   };
 }
 
-function createParticles(
-  config: (typeof ORBIT_CONFIG)[keyof typeof ORBIT_CONFIG],
-) {
-  return Array.from(
-    { length: config.particleCount },
-    (_, index) => {
-      const angle = (index * 137.508) % 360;
+function createParticles(config: (typeof ORBIT_CONFIG)[keyof typeof ORBIT_CONFIG]) {
+  return Array.from({ length: config.particleCount }, (_, index) => {
+    const angle = (index * 137.508) % 360;
 
-      const offset =
-        Math.sin(index * 19.13) *
-        config.particleSpread *
-        (0.3 + (index % 7) / 7);
+    const offset = Math.sin(index * 19.13) * config.particleSpread * (0.3 + (index % 7) / 7);
 
-      const point = getOrbitPoint(
-        angle,
-        config.cx,
-        config.cy,
-        config.rx,
-        config.ry,
-        offset,
-      );
+    const point = getOrbitPoint(angle, config.cx, config.cy, config.rx, config.ry, offset);
 
-      return {
-        ...point,
-        radius:
-          index % 13 === 0
-            ? 1.2
-            : 0.35 + (index % 4) * 0.18,
-        opacity: 0.15 + (index % 8) * 0.1,
-        bright: index % 5 === 0,
-      };
-    },
-  );
+    return {
+      ...point,
+      radius: index % 13 === 0 ? 1.2 : 0.35 + (index % 4) * 0.18,
+      opacity: 0.15 + (index % 8) * 0.1,
+      bright: index % 5 === 0,
+    };
+  });
 }
 
 const PARTICLES = {
@@ -123,10 +97,7 @@ const PARTICLES = {
   illustration: createParticles(ORBIT_CONFIG.illustration),
 };
 
-export function CelestialOrbit({
-  className,
-  variant = 'illustration',
-}: CelestialOrbitProps) {
+export function CelestialOrbit({ className, variant = 'illustration' }: CelestialOrbitProps) {
   const id = useId();
 
   const gradientId = `${id}-gradient`;
@@ -136,25 +107,13 @@ export function CelestialOrbit({
 
   const config = ORBIT_CONFIG[variant];
 
-  const {
-    width,
-    height,
-    cx,
-    cy,
-    rx,
-    ry,
-    rotation,
-  } = config;
+  const { width, height, cx, cy, rx, ry, rotation } = config;
 
   return (
     <svg
       className={className}
       viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio={
-        variant === 'headline'
-          ? 'none'
-          : 'xMidYMid meet'
-      }
+      preserveAspectRatio={variant === 'headline' ? 'none' : 'xMidYMid meet'}
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -162,66 +121,26 @@ export function CelestialOrbit({
     >
       <defs>
         {/* Main orbit gradient */}
-        <linearGradient
-          id={gradientId}
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
-        >
-          <stop
-            offset="0%"
-            stopColor="var(--orbit-color, #9870ff)"
-            stopOpacity="0.4"
-          />
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="var(--orbit-color, #9870ff)" stopOpacity="0.4" />
 
-          <stop
-            offset="25%"
-            stopColor="var(--orbit-highlight, #d8c4ff)"
-          />
+          <stop offset="25%" stopColor="var(--orbit-highlight, #d8c4ff)" />
 
-          <stop
-            offset="50%"
-            stopColor="var(--orbit-color, #9870ff)"
-            stopOpacity="0.65"
-          />
+          <stop offset="50%" stopColor="var(--orbit-color, #9870ff)" stopOpacity="0.65" />
 
-          <stop
-            offset="75%"
-            stopColor="var(--orbit-highlight, #d8c4ff)"
-          />
+          <stop offset="75%" stopColor="var(--orbit-highlight, #d8c4ff)" />
 
-          <stop
-            offset="100%"
-            stopColor="var(--orbit-color, #9870ff)"
-            stopOpacity="0.4"
-          />
+          <stop offset="100%" stopColor="var(--orbit-color, #9870ff)" stopOpacity="0.4" />
         </linearGradient>
 
         {/* Ambient ring glow */}
-        <filter
-          id={glowId}
-          x="-50%"
-          y="-100%"
-          width="200%"
-          height="300%"
-        >
+        <filter id={glowId} x="-50%" y="-100%" width="200%" height="300%">
           <feGaussianBlur stdDeviation="4" />
         </filter>
 
         {/* Controlled star glow */}
-        <filter
-          id={starGlowId}
-          x="-200%"
-          y="-200%"
-          width="500%"
-          height="500%"
-        >
-          <feGaussianBlur
-            in="SourceGraphic"
-            stdDeviation="1.8"
-            result="blur"
-          />
+        <filter id={starGlowId} x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur" />
 
           <feMerge>
             <feMergeNode in="blur" />
@@ -231,25 +150,13 @@ export function CelestialOrbit({
 
         {/* Bright center with violet tips */}
         <radialGradient id={starGradientId}>
-          <stop
-            offset="0%"
-            stopColor="#ffffff"
-          />
+          <stop offset="0%" stopColor="#ffffff" />
 
-          <stop
-            offset="10%"
-            stopColor="#ffffff"
-          />
+          <stop offset="10%" stopColor="#ffffff" />
 
-          <stop
-            offset="40%"
-            stopColor="var(--orbit-highlight, #d8c4ff)"
-          />
+          <stop offset="40%" stopColor="var(--orbit-highlight, #d8c4ff)" />
 
-          <stop
-            offset="100%"
-            stopColor="var(--orbit-color, #9870ff)"
-          />
+          <stop offset="100%" stopColor="var(--orbit-color, #9870ff)" />
         </radialGradient>
       </defs>
 
@@ -309,13 +216,7 @@ export function CelestialOrbit({
 
         {/* Celestial stars */}
         {STARS.map(({ angle, size }) => {
-          const point = getOrbitPoint(
-            angle,
-            cx,
-            cy,
-            rx,
-            ry,
-          );
+          const point = getOrbitPoint(angle, cx, cy, rx, ry);
 
           return (
             <g
@@ -334,10 +235,7 @@ export function CelestialOrbit({
               />
 
               {/* Sharp foreground star */}
-              <path
-                d={STAR_PATH}
-                fill={`url(#${starGradientId})`}
-              />
+              <path d={STAR_PATH} fill={`url(#${starGradientId})`} />
             </g>
           );
         })}

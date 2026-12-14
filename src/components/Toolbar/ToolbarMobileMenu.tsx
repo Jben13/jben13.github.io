@@ -1,14 +1,10 @@
-
 import { useId, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import {
-  navigationItems,
-  resumeUrl,
-} from './toolbar.constants';
+import { navigationItems, resumeUrl } from './toolbar.constants';
 
 import styles from './toolbar.module.css';
 
@@ -16,9 +12,7 @@ interface ToolbarMobileMenuProps {
   activeSection: string;
 }
 
-export function ToolbarMobileMenu({
-  activeSection,
-}: ToolbarMobileMenuProps) {
+export function ToolbarMobileMenu({ activeSection }: ToolbarMobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
 
@@ -34,9 +28,7 @@ export function ToolbarMobileMenu({
       <Button
         variant="ghost"
         size="icon"
-        aria-label={
-          isOpen ? 'Close navigation' : 'Open navigation'
-        }
+        aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={() => setIsOpen((open) => !open)}
@@ -54,15 +46,10 @@ export function ToolbarMobileMenu({
           <a
             key={href}
             href={href}
-            aria-current={
-              activeSection === href
-                ? 'location'
-                : undefined
-            }
+            aria-current={activeSection === href ? 'location' : undefined}
             className={cn(
               styles.mobileNavLink,
-              activeSection === href &&
-                styles.activeMobileNavLink,
+              activeSection === href && styles.activeMobileNavLink,
             )}
             onClick={() => setIsOpen(false)}
           >
