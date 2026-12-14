@@ -24,12 +24,8 @@ export function Toolbar() {
   return (
     <header className={styles.toolbar}>
       <div className={styles.container}>
-
         <ToolbarBrand />
-
-        <ToolbarNavigation
-          activeSection={activeSection}
-        />
+        <ToolbarNavigation activeSection={activeSection}/>
 
         <a
           href={resumeUrl}
@@ -40,17 +36,13 @@ export function Toolbar() {
           Résumé
         </a>
 
-        <ToolbarMobileMenu
-          activeSection={activeSection}
-        />
-
+        <ToolbarMobileMenu activeSection={activeSection}/>
       </div>
 
-      <div
-        className={styles.divider}
-        aria-hidden="true"
-      >
-        <span className={styles.dividerStar} />
+      <div className={styles.divider}aria-hidden="true">
+        <span className={styles.lineLeft} />
+        <span className={styles.star} />
+        <span className={styles.lineRight} />
       </div>
     </header>
   );
