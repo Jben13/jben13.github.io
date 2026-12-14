@@ -1,4 +1,3 @@
-
 import { useId } from 'react';
 
 interface CelestialOrbitProps {
@@ -6,262 +5,221 @@ interface CelestialOrbitProps {
   variant?: 'illustration' | 'headline';
 }
 
+const ORBIT_CONFIG = {
+  headline: {
+    width: 800,
+    height: 240,
+    cx: 400,
+    cy: 120,
+    rx: 365,
+    ry: 94,
+    rotation: -7,
+    particleCount: 260,
+    particleSpread: 9,
+  },
+  illustration: {
+    width: 800,
+    height: 400,
+    cx: 400,
+    cy: 200,
+    rx: 350,
+    ry: 110,
+    rotation: -12,
+    particleCount: 320,
+    particleSpread: 12,
+  },
+} as const;
+
+const STAR_PATH = `
+  M0 -5
+  Q1 -1 5 0
+  Q1 1 0 5
+  Q-1 1 -5 0
+  Q-1 -1 0 -5
+  Z
+`;
+
+const STARS = [
+  { angle: 12, size: 0.65 },
+  { angle: 38, size: 0.45 },
+  { angle: 65, size: 1.1 },
+  { angle: 92, size: 0.5 },
+  { angle: 125, size: 0.75 },
+  { angle: 155, size: 0.45 },
+  { angle: 178, size: 1.4 },
+  { angle: 205, size: 0.5 },
+  { angle: 232, size: 0.8 },
+  { angle: 265, size: 1.1 },
+  { angle: 290, size: 0.45 },
+  { angle: 325, size: 0.7 },
+  { angle: 350, size: 1.3 },
+];
+
+const toRadians = (degrees: number) =>
+  (degrees * Math.PI) / 180;
+
+function getOrbitPoint(
+  angle: number,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  offset = 0,
+) {
+  const radians = toRadians(angle);
+
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+
+  // Calculate the normal to the ellipse.
+  const normalX = cos / rx;
+  const normalY = sin / ry;
+
+  const length = Math.hypot(normalX, normalY);
+
+  return {
+    x: cx + rx * cos + (normalX / length) * offset,
+    y: cy + ry * sin + (normalY / length) * offset,
+  };
+}
+
+function createParticles(
+  config: (typeof ORBIT_CONFIG)[keyof typeof ORBIT_CONFIG],
+) {
+  return Array.from(
+    { length: config.particleCount },
+    (_, index) => {
+      const angle = (index * 137.508) % 360;
+
+      const offset =
+        Math.sin(index * 19.13) *
+        config.particleSpread *
+        (0.3 + (index % 7) / 7);
+
+      const point = getOrbitPoint(
+        angle,
+        config.cx,
+        config.cy,
+        config.rx,
+        config.ry,
+        offset,
+      );
+
+      return {
+        ...point,
+        radius:
+          index % 13 === 0
+            ? 1.2
+            : 0.35 + (index % 4) * 0.18,
+        opacity: 0.15 + (index % 8) * 0.1,
+        bright: index % 5 === 0,
+      };
+    },
+  );
+}
+
+const PARTICLES = {
+  headline: createParticles(ORBIT_CONFIG.headline),
+  illustration: createParticles(ORBIT_CONFIG.illustration),
+};
+
 export function CelestialOrbit({
   className,
   variant = 'illustration',
 }: CelestialOrbitProps) {
   const id = useId();
+
   const gradientId = `${id}-gradient`;
-  const highlightId = `${id}-highlight`;
   const glowId = `${id}-glow`;
   const starGlowId = `${id}-star-glow`;
+  const starGradientId = `${id}-star-gradient`;
 
-  /* =========================================
-     Headline Orbit
-     ========================================= */
+  const config = ORBIT_CONFIG[variant];
 
-  if (variant === 'headline') {
-    return (
-      <svg
-        className={className}
-        viewBox="0 0 800 240"
-        preserveAspectRatio="none"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient
-            id={gradientId}
-            x1="0%"
-            y1="0%"
-            x2="0%"
-            y2="100%"
-          >
-            <stop
-              offset="0%"
-              stopColor="#C084FC"
-              stopOpacity="0.5"
-            />
-            <stop
-              offset="40%"
-              stopColor="#A78BFA"
-              stopOpacity="0.3"
-            />
-            <stop
-              offset="75%"
-              stopColor="#C084FC"
-              stopOpacity="0.8"
-            />
-            <stop
-              offset="100%"
-              stopColor="#E9D5FF"
-            />
-          </linearGradient>
-
-          <linearGradient
-            id={highlightId}
-            gradientUnits="userSpaceOnUse"
-            x1="35"
-            y1="120"
-            x2="765"
-            y2="120"
-          >
-            <stop
-              offset="0%"
-              stopColor="#C084FC"
-              stopOpacity="0"
-            />
-            <stop
-              offset="25%"
-              stopColor="#C084FC"
-              stopOpacity="0.7"
-            />
-            <stop
-              offset="50%"
-              stopColor="#F3E8FF"
-            />
-            <stop
-              offset="75%"
-              stopColor="#C084FC"
-              stopOpacity="0.7"
-            />
-            <stop
-              offset="100%"
-              stopColor="#C084FC"
-              stopOpacity="0"
-            />
-          </linearGradient>
-
-          <filter
-            id={glowId}
-            x="-30%"
-            y="-50%"
-            width="160%"
-            height="200%"
-          >
-            <feGaussianBlur stdDeviation="4" />
-          </filter>
-          <filter
-            id={starGlowId}
-            x="-150%"
-            y="-150%"
-            width="400%"
-            height="400%"
-          >
-            <feGaussianBlur
-              in="SourceGraphic"
-              stdDeviation="6"
-              result="outerGlow"
-            />
-
-            <feGaussianBlur
-              in="SourceGraphic"
-              stdDeviation="2"
-              result="innerGlow"
-            />
-
-            <feMerge>
-              <feMergeNode in="outerGlow" />
-              <feMergeNode in="innerGlow" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <g transform="rotate(-7 400 120)">
-          {/* Ambient orbit glow */}
-          <ellipse
-            cx="400"
-            cy="120"
-            rx="365"
-            ry="94"
-            stroke={`url(#${gradientId})`}
-            strokeWidth="7"
-            opacity="0.45"
-            filter={`url(#${glowId})`}
-          />
-
-          {/* Continuous orbit */}
-          <ellipse
-            cx="400"
-            cy="120"
-            rx="365"
-            ry="94"
-            stroke={`url(#${gradientId})`}
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-
-          {/* Lower arc glow */}
-          <path
-            d="M35 120 A365 94 0 0 0 765 120"
-            stroke={`url(#${highlightId})`}
-            strokeWidth="8"
-            opacity="0.5"
-            filter={`url(#${glowId})`}
-          />
-
-          {/* Lower arc highlight */}
-          <path
-            d="M35 120 A365 94 0 0 0 765 120"
-            stroke={`url(#${highlightId})`}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-
-          {/* Celestial stars */}
-          <g fill="#D8B4FE" filter={`url(#${starGlowId})`}>
-            {/* Lower-left star */}
-            <path
-              transform="translate(84 167)"
-              d="M0 -15
-                 Q3 -3 15 0
-                 Q3 3 0 15
-                 Q-3 3 -15 0
-                 Q-3 -3 0 -15Z"
-            />
-
-            {/* Upper-right star */}
-            <path
-              transform="translate(716 73)"
-              d="M0 -13
-                 Q3 -3 13 0
-                 Q3 3 0 13
-                 Q-3 3 -13 0
-                 Q-3 -3 0 -13Z"
-            />
-
-            {/* Small lower-left sparkle */}
-            <path
-              transform="translate(190 197)"
-              d="M0 -5
-                 Q1 -1 5 0
-                 Q1 1 0 5
-                 Q-1 1 -5 0
-                 Q-1 -1 0 -5Z"
-              opacity="0.85"
-            />
-
-            {/* Small lower-right sparkle */}
-            <path
-              transform="translate(620 202)"
-              d="M0 -4
-                 Q1 -1 4 0
-                 Q1 1 0 4
-                 Q-1 1 -4 0
-                 Q-1 -1 0 -4Z"
-              opacity="0.65"
-            />
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  /* =========================================
-     Illustration Orbit
-     ========================================= */
+  const {
+    width,
+    height,
+    cx,
+    cy,
+    rx,
+    ry,
+    rotation,
+  } = config;
 
   return (
     <svg
       className={className}
-      viewBox="0 0 800 400"
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio={
+        variant === 'headline'
+          ? 'none'
+          : 'xMidYMid meet'
+      }
       fill="none"
       aria-hidden="true"
+      focusable="false"
+      overflow="visible"
     >
       <defs>
-        <linearGradient id={gradientId}>
+        {/* Main orbit gradient */}
+        <linearGradient
+          id={gradientId}
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
           <stop
             offset="0%"
-            stopColor="#8B5CF6"
-            stopOpacity="0.1"
+            stopColor="var(--orbit-color, #9870ff)"
+            stopOpacity="0.4"
           />
+
           <stop
-            offset="35%"
-            stopColor="#C084FC"
+            offset="25%"
+            stopColor="var(--orbit-highlight, #d8c4ff)"
           />
+
           <stop
-            offset="70%"
-            stopColor="#E9A8FF"
+            offset="50%"
+            stopColor="var(--orbit-color, #9870ff)"
+            stopOpacity="0.65"
           />
+
+          <stop
+            offset="75%"
+            stopColor="var(--orbit-highlight, #d8c4ff)"
+          />
+
           <stop
             offset="100%"
-            stopColor="#8B5CF6"
-            stopOpacity="0.2"
+            stopColor="var(--orbit-color, #9870ff)"
+            stopOpacity="0.4"
           />
         </linearGradient>
 
+        {/* Ambient ring glow */}
         <filter
           id={glowId}
           x="-50%"
-          y="-50%"
+          y="-100%"
           width="200%"
-          height="200%"
+          height="300%"
+        >
+          <feGaussianBlur stdDeviation="4" />
+        </filter>
+
+        {/* Controlled star glow */}
+        <filter
+          id={starGlowId}
+          x="-200%"
+          y="-200%"
+          width="500%"
+          height="500%"
         >
           <feGaussianBlur
-            stdDeviation="5"
+            in="SourceGraphic"
+            stdDeviation="1.8"
             result="blur"
           />
 
@@ -270,39 +228,119 @@ export function CelestialOrbit({
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+
+        {/* Bright center with violet tips */}
+        <radialGradient id={starGradientId}>
+          <stop
+            offset="0%"
+            stopColor="#ffffff"
+          />
+
+          <stop
+            offset="10%"
+            stopColor="#ffffff"
+          />
+
+          <stop
+            offset="40%"
+            stopColor="var(--orbit-highlight, #d8c4ff)"
+          />
+
+          <stop
+            offset="100%"
+            stopColor="var(--orbit-color, #9870ff)"
+          />
+        </radialGradient>
       </defs>
 
-      <g transform="rotate(-12 400 200)">
+      <g transform={`rotate(${rotation} ${cx} ${cy})`}>
+        {/* Soft surrounding aura */}
         <ellipse
-          cx="400"
-          cy="200"
-          rx="350"
-          ry="110"
-          stroke={`url(#${gradientId})`}
-          strokeWidth="2.5"
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          stroke="var(--orbit-glow, #8b5cf6)"
+          strokeWidth="12"
+          opacity="0.22"
           filter={`url(#${glowId})`}
         />
 
+        {/* Concentrated ring glow */}
         <ellipse
-          cx="400"
-          cy="200"
-          rx="300"
-          ry="80"
-          stroke="#C084FC"
-          strokeWidth="1"
-          opacity="0.4"
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          stroke="var(--orbit-color, #9870ff)"
+          strokeWidth="5"
+          opacity="0.5"
+          filter={`url(#${glowId})`}
         />
-      </g>
 
-      <g
-        fill="#F5D0FE"
-        filter={`url(#${glowId})`}
-      >
-        <path d="M80 260 Q82 270 94 272 Q82 274 80 286 Q78 274 66 272 Q78 270 80 260Z" />
+        {/* Crisp main orbit */}
+        <ellipse
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          stroke={`url(#${gradientId})`}
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
 
-        <path d="M725 110 Q728 123 741 126 Q728 129 725 142 Q722 129 709 126 Q722 123 725 110Z" />
+        {/* Tiny stardust particles */}
+        <g>
+          {PARTICLES[variant].map((particle, index) => (
+            <circle
+              key={index}
+              cx={particle.x}
+              cy={particle.y}
+              r={particle.radius}
+              opacity={particle.opacity}
+              fill={
+                particle.bright
+                  ? 'var(--orbit-highlight, #d8c4ff)'
+                  : 'var(--orbit-particle, #b794ff)'
+              }
+            />
+          ))}
+        </g>
 
-        <path d="M580 50 Q582 57 590 59 Q582 61 580 68 Q578 61 570 59 Q578 57 580 50Z" />
+        {/* Celestial stars */}
+        {STARS.map(({ angle, size }) => {
+          const point = getOrbitPoint(
+            angle,
+            cx,
+            cy,
+            rx,
+            ry,
+          );
+
+          return (
+            <g
+              key={angle}
+              transform={`
+                translate(${point.x} ${point.y})
+                scale(${size})
+              `}
+            >
+              {/* Glow behind the star */}
+              <path
+                d={STAR_PATH}
+                fill="var(--orbit-highlight, #d8c4ff)"
+                filter={`url(#${starGlowId})`}
+                opacity="0.8"
+              />
+
+              {/* Sharp foreground star */}
+              <path
+                d={STAR_PATH}
+                fill={`url(#${starGradientId})`}
+              />
+            </g>
+          );
+        })}
       </g>
     </svg>
   );
