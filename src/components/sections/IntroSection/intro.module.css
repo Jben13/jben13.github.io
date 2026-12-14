@@ -114,7 +114,7 @@
   gap: 1.25rem;
   padding-block: 2rem 4rem;
   position: relative;
-  text-align: left;
+  text-align: center;
   z-index: 2;
 }
 
@@ -127,6 +127,10 @@
 }
 
 .headlineOrbit {
+  --orbit-color: #9333EA;
+  --orbit-highlight: #F0ABFC;
+  --orbit-glow: #D946EF;
+  --orbit-particle: #FFD699;
   height: 110%;
   left: 48%;
   opacity: 0.95;
@@ -183,8 +187,8 @@
 
 .greetingIcon {
   align-self: center;
-  color: #A855F7;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, #A855F7 60%, transparent));
+  color: #D946EF;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, #D946EF 60%, transparent));
   flex-shrink: 0;
   height: 40px;
   width: 40px;
@@ -198,7 +202,8 @@
 
 .greetingName {
   background-clip: text;
-  color: #A855F7;
+  color: #9333EA;
+  /* color: #A855F7; */
   font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 700;
   line-height: 1.2;
@@ -333,13 +338,17 @@
    Tablet
    ========================================= */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .introSection {
     min-height: auto;
   }
 
    .chibi {
     width: 110%;
+  }
+  
+  .greeting {
+    justify-content: center;
   }
 
   .celestialOrbit {
@@ -365,12 +374,11 @@
     grid-template-columns: 1fr;
 
     gap: 0;
-    padding: 2.5rem 1.5rem 0;
+    padding: 1.5rem 1.5rem 0;
   }
 
   .content {
     align-items: center;
-    text-align: center;
     padding-block: 1rem;
   }
 
@@ -379,7 +387,7 @@
   }
 
   .headlineOrbit {
-    inset-inline: -3%;
+    inset-inline: 50%;
     width: 106%;
     opacity: 0.7;
   }
@@ -389,7 +397,7 @@
   }
 
   .headline {
-    font-size: clamp(1.75rem, 6vw, 2.625rem);
+    font-size: clamp(1.5rem, 6vw, 2.625rem);
   }
 
   .greeting {

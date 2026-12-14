@@ -1,4 +1,4 @@
-import { jbenChibi } from '@/assets';
+import { purpleChibi, chibi, jben, cosmicChibi } from '@/assets';
 import { Starfield } from '@/components/effects/Starfield';
 import styles from './intro.module.css';
 
@@ -8,7 +8,7 @@ export function IntroIllustration() {
       <div aria-hidden="true" className={styles.illustrationGlow}/>
       <Starfield density={45} className="opacity-50"/> 
       <img
-        src={jbenChibi}
+        src={cosmicChibi}
         alt="JBen Chibi"
         className={styles.chibi}
         fetchPriority="high"

@@ -13,9 +13,11 @@ export function IntroContent() {
           <span className={styles.greetingName}>Jessica.</span>
         </div>
       </div>
-      <p
+      <div className="w-full">
+
+        <p
         className="
-          font-mono text-sm font-medium uppercase
+          w-full font-mono text-sm font-medium uppercase
           leading-relaxed tracking-widest
           text-violet-light sm:text-base
         "
@@ -24,6 +26,8 @@ export function IntroContent() {
         <span className="mx-2 text-muted-foreground">/</span>
         Senior Frontend Engineer
       </p>
+      </div>
+      
       <div className={styles.headlineWrapper}>
         <CelestialOrbit className={styles.headlineOrbit} variant="headline" />
         <h1 className={styles.headline}>
