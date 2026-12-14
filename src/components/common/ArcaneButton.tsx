@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { Mail, Sparkles } from 'lucide-react';
+import { Download, Mail, Sparkles } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ const arcaneIcons = {
   mail: Mail,
   github: FaGithub,
   sparkles: Sparkles,
+  download: Download,
 } as const;
 
 const arcaneAppearances = {
