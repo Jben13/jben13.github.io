@@ -7,7 +7,7 @@ export const EXPERIENCE = [
     location: 'Salt Lake City, UT',
     workArrangement: 'Remote',
     startDate: 'May 2022',
-    endDate: '2026',
+    endDate: 'Dec 2026',
     website: 'https://www.experlogix.com',
 
     roles: [

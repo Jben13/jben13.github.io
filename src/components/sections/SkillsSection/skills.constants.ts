@@ -18,6 +18,7 @@ export const SKILL_CATEGORIES = [
     skills: [
       { name: 'React' },
       { name: 'Angular' },
+      { name: 'AngularJS'},
       { name: 'TypeScript' },
       { name: 'JavaScript' },
       { name: 'HTML5' },

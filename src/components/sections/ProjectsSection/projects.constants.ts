@@ -1,4 +1,27 @@
-import type { ProjectData } from './projects.types';
+export type Project = {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  outcome: string;
+  href?: string;
+  repository?: string;
+};
+
+export type ProjectData = {
+  id: string;
+  title: string;
+  category: string;
+  featured?: boolean;
+  description: string;
+  technologies: readonly string[];
+  details: {
+    overview: string;
+    challenge: string;
+    solution: string;
+    highlights: readonly string[];
+  };
+};
 
 export const PROJECTS = [
   {

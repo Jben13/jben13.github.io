@@ -1,10 +1,10 @@
 import { ArcaneButton } from '@/components/common/ArcaneButton';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
-import { CONTACT_INFO } from './contact.constants';
+import { PROFILE_INFO } from '@/data/profile';
 import styles from './contact.module.css';
 
 export function ContactActions() {
-  const { email, github, linkedin } = CONTACT_INFO;
+  const { email, github, linkedin } = PROFILE_INFO;
 
   return (
     <div className="flex flex-col gap-5">
