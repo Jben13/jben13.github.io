@@ -2,12 +2,7 @@
    Section
    ======================================== */
 
-.about {
-  background: radial-gradient(
-    ellipse at 12% 50%,
-    rgb(124 58 237 / 7%),
-    transparent 40%
-  );
+.section {
   isolation: isolate;
   padding-block: clamp(1rem, 3vw, 1rem);
   position: relative;
@@ -26,6 +21,7 @@
   max-width: 1600px;
   padding-inline: clamp(1.5rem, 5vw, 3rem);
   box-sizing: border-box;
+  margin-inline: auto;
 }
 
 .starfield {

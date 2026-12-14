@@ -9,7 +9,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className={styles.about}
+      className={styles.section}
       aria-labelledby="about-heading"
     >
       <Starfield className={styles.starfield} density={60} />
