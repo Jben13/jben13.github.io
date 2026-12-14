@@ -12,21 +12,11 @@
 
   padding-block: clamp(3rem, 5vw, 5rem);
 
-  background: radial-gradient(
-    ellipse at 80% 40%,
-    rgb(124 58 237 / 6%),
-    transparent 60%
-  );
+  background: radial-gradient(ellipse at 80% 40%, rgb(124 58 237 / 6%), transparent 60%);
 }
 
 .starfield {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 20%,
-    #000 90%,
-    transparent
-  );
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 90%, transparent);
 }
 
 .container {
@@ -43,7 +33,6 @@
   margin-bottom: 2rem;
 }
 
-
 /* ========================================
    Project Grid
    ======================================== */
@@ -55,7 +44,6 @@
   gap: 1.5rem;
   align-items: stretch;
 }
-
 
 /* ========================================
    Project Card
@@ -82,7 +70,6 @@
     border-color 250ms ease,
     box-shadow 250ms ease;
 }
-
 
 /* ========================================
    Featured Project
@@ -116,7 +103,6 @@
   font-size: clamp(1.5rem, 2.5vw, 2rem);
 }
 
-
 /* ========================================
    Project Preview
    ======================================== */
@@ -149,15 +135,10 @@
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(
-    180deg,
-    transparent 65%,
-    rgb(13 10 23 / 25%)
-  );
+  background: linear-gradient(180deg, transparent 65%, rgb(13 10 23 / 25%));
 
   pointer-events: none;
 }
-
 
 /* ========================================
    Fallback Illustration
@@ -172,11 +153,7 @@
 
   isolation: isolate;
 
-  background: radial-gradient(
-    ellipse at center,
-    #2c1949,
-    #160e29 75%
-  );
+  background: radial-gradient(ellipse at center, #2c1949, #160e29 75%);
 }
 
 .previewGlow {
@@ -185,11 +162,7 @@
 
   z-index: -1;
 
-  background: radial-gradient(
-    ellipse,
-    rgb(167 139 250 / 20%),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse, rgb(167 139 250 / 20%), transparent 70%);
 
   filter: blur(15px);
 }
@@ -237,11 +210,7 @@
   border: 1px solid rgb(167 139 250 / 40%);
   border-radius: 20px;
 
-  background: linear-gradient(
-    145deg,
-    #352052,
-    #1d142e
-  );
+  background: linear-gradient(145deg, #352052, #1d142e);
 
   color: #c4b5fd;
 
@@ -259,9 +228,7 @@
 
   color: #c4b5fd;
 
-  filter: drop-shadow(
-    0 0 6px rgb(167 139 250 / 50%)
-  );
+  filter: drop-shadow(0 0 6px rgb(167 139 250 / 50%));
 }
 
 .sparkleLeft {
@@ -278,7 +245,6 @@
 
   opacity: 0.7;
 }
-
 
 /* ========================================
    Featured Label
@@ -307,7 +273,6 @@
   font-size: 0.75rem;
   font-weight: 500;
 }
-
 
 /* ========================================
    Card Content
@@ -353,7 +318,6 @@
   line-height: 1.75;
 }
 
-
 /* ========================================
    Technologies
    ======================================== */
@@ -393,7 +357,6 @@
 
   overflow-wrap: anywhere;
 }
-
 
 /* ========================================
    Project Actions
@@ -477,7 +440,6 @@
   outline-offset: 4px;
   border-radius: 2px;
 }
-
 
 /* ========================================
    Case Study Dialog
@@ -586,7 +548,6 @@
   color: var(--project-accent);
 }
 
-
 /* ========================================
    Hover Effects
    ======================================== */
@@ -606,7 +567,6 @@
     transform: scale(1.035);
   }
 }
-
 
 /* ========================================
    Tablet
@@ -631,7 +591,6 @@
     border-bottom: 1px solid rgb(167 139 250 / 18%);
   }
 }
-
 
 /* ========================================
    Mobile
@@ -669,7 +628,6 @@
     height: 36px;
   }
 }
-
 
 /* ========================================
    Accessibility

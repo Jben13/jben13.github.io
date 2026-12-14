@@ -14,12 +14,8 @@ interface ProjectLinksProps {
   onViewDetails: () => void;
 }
 
-export function ProjectLinks({
-  project,
-  onViewDetails,
-}: ProjectLinksProps) {
-  const isProfessional =
-    project.category === 'professional';
+export function ProjectLinks({ project, onViewDetails }: ProjectLinksProps) {
+  const isProfessional = project.category === 'professional';
 
   return (
     <div className={styles.actions}>
@@ -57,14 +53,8 @@ export function ProjectLinks({
       </div>
 
       {project.details && (
-        <button
-          type="button"
-          className={styles.detailsButton}
-          onClick={onViewDetails}
-        >
-          {isProfessional
-            ? 'View Case Study'
-            : 'View Details'}
+        <button type="button" className={styles.detailsButton} onClick={onViewDetails}>
+          {isProfessional ? 'View Case Study' : 'View Details'}
 
           <ArrowRight size={16} aria-hidden="true" />
         </button>

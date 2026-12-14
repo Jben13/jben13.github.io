@@ -90,9 +90,7 @@
 
   opacity: 0.9;
 
-  filter: drop-shadow(
-    0 0 12px rgb(192 132 252 / 15%)
-  );
+  filter: drop-shadow(0 0 12px rgb(192 132 252 / 15%));
 }
 
 .wisteriaRight {
@@ -127,10 +125,10 @@
 }
 
 .headlineOrbit {
-  --orbit-color: #9333EA;
-  --orbit-highlight: #F0ABFC;
-  --orbit-glow: #D946EF;
-  --orbit-particle: #FFD699;
+  --orbit-color: #9333ea;
+  --orbit-highlight: #f0abfc;
+  --orbit-glow: #d946ef;
+  --orbit-particle: #ffd699;
   height: 110%;
   left: 48%;
   opacity: 0.95;
@@ -157,12 +155,7 @@
 }
 
 .headlineAccent {
-  background: linear-gradient(
-    90deg,
-    #C084FC 0%,
-    #A855F7 25%,
-    #7C3AED 100%
-  );
+  background: linear-gradient(90deg, #c084fc 0%, #a855f7 25%, #7c3aed 100%);
   background-clip: text;
   color: transparent;
   display: inline-block;
@@ -187,8 +180,8 @@
 
 .greetingIcon {
   align-self: center;
-  color: #D946EF;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, #D946EF 60%, transparent));
+  color: #d946ef;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, #d946ef 60%, transparent));
   flex-shrink: 0;
   height: 40px;
   width: 40px;
@@ -202,7 +195,7 @@
 
 .greetingName {
   background-clip: text;
-  color: #9333EA;
+  color: #9333ea;
   /* color: #A855F7; */
   font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 700;
@@ -272,9 +265,7 @@
   object-fit: contain;
   object-position: center bottom;
 
-  filter: drop-shadow(
-    0 0 25px rgb(139 92 246 / 18%)
-  );
+  filter: drop-shadow(0 0 25px rgb(139 92 246 / 18%));
 }
 
 /* Lighting beneath the desk */
@@ -287,11 +278,7 @@
   height: 15%;
   z-index: 0;
   transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at center,
-    rgb(168 85 247 / 25%),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse at center, rgb(168 85 247 / 25%), transparent 70%);
 
   filter: blur(20px);
   pointer-events: none;
@@ -343,10 +330,10 @@
     min-height: auto;
   }
 
-   .chibi {
+  .chibi {
     width: 110%;
   }
-  
+
   .greeting {
     justify-content: center;
   }
@@ -418,12 +405,11 @@
     height: 22px;
   }
 
-
   .illustration {
     max-width: 500px;
     margin-inline: auto;
   }
-  
+
   .chibi {
     width: 100%;
   }

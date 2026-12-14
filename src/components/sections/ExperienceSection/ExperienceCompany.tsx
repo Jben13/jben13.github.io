@@ -10,15 +10,9 @@ interface ExperienceCompanyProps {
   isLastCompany: boolean;
 }
 
-export function ExperienceCompany({
-  company,
-  isLastCompany,
-}: ExperienceCompanyProps) {
+export function ExperienceCompany({ company, isLastCompany }: ExperienceCompanyProps) {
   return (
-    <article
-      className={styles.company}
-      aria-label={company.name}
-    >
+    <article className={styles.company} aria-label={company.name}>
       <ol className={styles.roles}>
         {company.roles.map((role, index) => {
           const isLastRole = index === company.roles.length - 1;
@@ -28,20 +22,11 @@ export function ExperienceCompany({
             <li
               key={role.id}
               className={styles.roleItem}
-              data-company-transition={
-                isLastRole && !isLastCompany
-                  ? 'true'
-                  : undefined
-              }
+              data-company-transition={isLastRole && !isLastCompany ? 'true' : undefined}
             >
-              {!isLastTimelineRole && (
-                  <CelestialTrail />
-                )}
+              {!isLastTimelineRole && <CelestialTrail />}
 
-              <ExperienceRole
-                role={role}
-                company={company}
-              />
+              <ExperienceRole role={role} company={company} />
             </li>
           );
         })}

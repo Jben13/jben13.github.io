@@ -37,7 +37,6 @@
   box-sizing: border-box;
 }
 
-
 /* ========================================
    Content
    ======================================== */
@@ -83,7 +82,6 @@
   text-wrap: pretty;
 }
 
-
 /* ========================================
    Contact Actions
    ======================================== */
@@ -113,12 +111,7 @@
   border: 1px solid rgb(192 132 252 / 55%);
   border-radius: 999px;
 
-  background: linear-gradient(
-    110deg,
-    #8b5cf6 0%,
-    #7c3aed 50%,
-    #6d28d9 100%
-  );
+  background: linear-gradient(110deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
 
   color: #fff;
 
@@ -145,7 +138,6 @@
     0 0 32px rgb(124 58 237 / 40%),
     inset 0 1px 0 rgb(255 255 255 / 20%);
 }
-
 
 /* ========================================
    Social Links
@@ -190,9 +182,7 @@
 .socialLink:hover svg {
   color: #e9d5ff;
 
-  filter: drop-shadow(
-    0 0 8px rgb(192 132 252 / 50%)
-  );
+  filter: drop-shadow(0 0 8px rgb(192 132 252 / 50%));
 }
 
 .socialDivider {
@@ -200,7 +190,6 @@
   height: 24px;
   background: transparent;
 }
-
 
 /* ========================================
    Background Decorations
@@ -252,7 +241,6 @@
   outline-offset: 5px;
 }
 
-
 /* ========================================
    Responsive
    ======================================== */
@@ -271,7 +259,6 @@
   .backgroundImage {
     object-position: center bottom;
   }
-
 }
 
 @media (max-width: 480px) {

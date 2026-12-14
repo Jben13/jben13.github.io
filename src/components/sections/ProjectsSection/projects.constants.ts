@@ -34,14 +34,7 @@ export const PROJECTS = [
       'A personal portfolio combining modern web development, ' +
       'reusable architecture, and a celestial-inspired design.',
 
-    technologies: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Tailwind CSS',
-      'shadcn/ui',
-      'GitHub Pages',
-    ],
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'GitHub Pages'],
 
     details: {
       overview:
@@ -74,12 +67,7 @@ export const PROJECTS = [
       'translation files and dynamic language switching ' +
       'across multiple applications.',
 
-    technologies: [
-      'React',
-      'TypeScript',
-      'Localization',
-      'Monorepo',
-    ],
+    technologies: ['React', 'TypeScript', 'Localization', 'Monorepo'],
 
     details: {
       overview:
@@ -113,12 +101,7 @@ export const PROJECTS = [
       'designed to improve consistency, maintainability, ' +
       'and development efficiency.',
 
-    technologies: [
-      'React',
-      'TypeScript',
-      'Storybook',
-      'Vitest',
-    ],
+    technologies: ['React', 'TypeScript', 'Storybook', 'Vitest'],
 
     details: {
       overview:
@@ -130,8 +113,7 @@ export const PROJECTS = [
         'and shared functionality across multiple features.',
 
       solution:
-        'Developed reusable components and enhanced shared ' +
-        'application infrastructure.',
+        'Developed reusable components and enhanced shared ' + 'application infrastructure.',
 
       highlights: [
         'Designer window components',
@@ -151,17 +133,10 @@ export const PROJECTS = [
       'AI-assisted development workflows that automate ' +
       'pull request summaries and support code reviews.',
 
-    technologies: [
-      'GitHub Copilot',
-      'Copilot CLI',
-      'AI Agents',
-      'Automation',
-    ],
+    technologies: ['GitHub Copilot', 'Copilot CLI', 'AI Agents', 'Automation'],
 
     details: {
-      overview:
-        'Integrated AI-assisted tools into everyday ' +
-        'software development workflows.',
+      overview: 'Integrated AI-assisted tools into everyday ' + 'software development workflows.',
 
       challenge:
         'Repetitive development tasks and pull request ' +

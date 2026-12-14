@@ -7,11 +7,7 @@ import styles from './about.module.css';
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className={styles.section}
-      aria-labelledby="about-heading"
-    >
+    <section id="about" className={styles.section} aria-labelledby="about-heading">
       <Starfield className={styles.starfield} density={60} />
       <div className={styles.container}>
         <AboutIllustration />

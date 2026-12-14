@@ -1,42 +1,23 @@
 import { CelestialStar } from '@/components/common/CelestialStar';
 
-import type {
-  ExperienceCompanyData,
-  ExperienceRoleData,
-} from './experience.types';
+import type { ExperienceCompanyData, ExperienceRoleData } from './experience.types';
 
 import styles from './experience.module.css';
-
 
 interface ExperienceRoleProps {
   role: ExperienceRoleData;
   company: ExperienceCompanyData;
 }
 
-export function ExperienceRole({
-  role,
-  company,
-}: ExperienceRoleProps) {
-  const {
-    id,
-    title,
-    startDate,
-    endDate,
-    achievements,
-  } = role;
+export function ExperienceRole({ role, company }: ExperienceRoleProps) {
+  const { id, title, startDate, endDate, achievements } = role;
 
   return (
-    <article
-      className={styles.role}
-      aria-labelledby={`${id}-heading`}
-    >
+    <article className={styles.role} aria-labelledby={`${id}-heading`}>
       <CelestialStar className={styles.marker} />
 
       <header className={styles.roleHeader}>
-        <h3
-          id={`${id}-heading`}
-          className={styles.roleTitle}
-        >
+        <h3 id={`${id}-heading`} className={styles.roleTitle}>
           {title}
         </h3>
 
@@ -54,10 +35,7 @@ export function ExperienceRole({
             <span>{company.name}</span>
           )}
 
-          <span
-            className={styles.metaSeparator}
-            aria-hidden="true"
-          >
+          <span className={styles.metaSeparator} aria-hidden="true">
             ·
           </span>
 
@@ -80,10 +58,7 @@ export function ExperienceRole({
 
       <ul className={styles.achievements}>
         {achievements.map((achievement) => (
-          <li
-            key={achievement}
-            className={styles.achievement}
-          >
+          <li key={achievement} className={styles.achievement}>
             {achievement}
           </li>
         ))}

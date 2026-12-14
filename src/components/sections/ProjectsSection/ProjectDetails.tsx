@@ -1,10 +1,4 @@
-import {
-  BookOpen,
-  Target,
-  Lightbulb,
-  Sparkles,
-  Check,
-} from 'lucide-react';
+import { BookOpen, Target, Lightbulb, Sparkles, Check } from 'lucide-react';
 
 import {
   Dialog,
@@ -24,19 +18,10 @@ interface ProjectDetailsProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function ProjectDetails({
-  project,
-  open,
-  onOpenChange,
-}: ProjectDetailsProps) {
+export function ProjectDetails({ project, open, onOpenChange }: ProjectDetailsProps) {
   if (!project.details) return null;
 
-  const {
-    overview,
-    challenge,
-    solution,
-    highlights,
-  } = project.details;
+  const { overview, challenge, solution, highlights } = project.details;
 
   const sections = [
     {
@@ -57,29 +42,19 @@ export function ProjectDetails({
   ];
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className={styles.dialog}>
         <DialogHeader>
-          <DialogTitle className={styles.dialogTitle}>
-            {project.title}
-          </DialogTitle>
+          <DialogTitle className={styles.dialogTitle}>{project.title}</DialogTitle>
 
-          <DialogDescription
-            className={styles.dialogDescription}
-          >
+          <DialogDescription className={styles.dialogDescription}>
             {project.description}
           </DialogDescription>
         </DialogHeader>
 
         <ul className={styles.technologies}>
           {project.technologies.map((technology) => (
-            <li
-              key={technology}
-              className={styles.technology}
-            >
+            <li key={technology} className={styles.technology}>
               {technology}
             </li>
           ))}
@@ -87,10 +62,7 @@ export function ProjectDetails({
 
         <div className={styles.dialogBody}>
           {sections.map(({ title, icon: Icon, content }) => (
-            <section
-              key={title}
-              className={styles.detailSection}
-            >
+            <section key={title} className={styles.detailSection}>
               <h3 className={styles.detailHeading}>
                 <Icon size={20} aria-hidden="true" />
                 {title}

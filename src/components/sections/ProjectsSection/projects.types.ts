@@ -1,7 +1,4 @@
-export type ProjectCategory =
-  | 'personal'
-  | 'professional'
-  | 'open-source';
+export type ProjectCategory = 'personal' | 'professional' | 'open-source';
 
 export interface ProjectDetailsData {
   overview: string;

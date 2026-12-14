@@ -1,10 +1,4 @@
-import {
-  CodeXml,
-  Layers,
-  Workflow,
-  Users,
-  Sparkles,
-} from 'lucide-react';
+import { CodeXml, Layers, Workflow, Users, Sparkles } from 'lucide-react';
 
 export const ABOUT_HIGHLIGHTS = [
   {

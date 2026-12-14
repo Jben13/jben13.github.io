@@ -18,9 +18,7 @@ const CATEGORY_LABELS = {
   'open-source': 'Open Source',
 } as const;
 
-export function ProjectCard({
-  project,
-}: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
 
   return (
@@ -32,44 +30,27 @@ export function ProjectCard({
       <ProjectPreview project={project} />
 
       <div className={styles.cardContent}>
-        <span className={styles.category}>
-          {CATEGORY_LABELS[project.category]}
-        </span>
+        <span className={styles.category}>{CATEGORY_LABELS[project.category]}</span>
 
         <h3 id={`${project.id}-heading`} className={styles.title}>
           {project.title}
         </h3>
 
-        <p className={styles.description}>
-          {project.description}
-        </p>
+        <p className={styles.description}>{project.description}</p>
 
-        <ul
-          className={styles.technologies}
-          aria-label="Technologies used"
-        >
+        <ul className={styles.technologies} aria-label="Technologies used">
           {project.technologies.map((technology) => (
-            <li
-              key={technology}
-              className={styles.technology}
-            >
+            <li key={technology} className={styles.technology}>
               {technology}
             </li>
           ))}
         </ul>
 
-        <ProjectLinks
-          project={project}
-          onViewDetails={() => setDetailsOpen(true)}
-        />
+        <ProjectLinks project={project} onViewDetails={() => setDetailsOpen(true)} />
       </div>
 
       {project.details && (
-        <ProjectDetails
-          project={project}
-          open={detailsOpen}
-          onOpenChange={setDetailsOpen}
-        />
+        <ProjectDetails project={project} open={detailsOpen} onOpenChange={setDetailsOpen} />
       )}
     </article>
   );

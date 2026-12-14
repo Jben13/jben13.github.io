@@ -12,24 +12,14 @@
   --marker-size: 26px;
   --marker-offset: 1.75rem;
 
-  background: radial-gradient(
-    ellipse at 15% 45%,
-    rgb(124 58 237 / 9%),
-    transparent 65%
-  );
+  background: radial-gradient(ellipse at 15% 45%, rgb(124 58 237 / 9%), transparent 65%);
   isolation: isolate;
   padding-block: clamp(3rem, 5vw, 5rem);
   position: relative;
 }
 
 .starfield {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 20%,
-    #000 90%,
-    transparent
-  );
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 90%, transparent);
 }
 
 .container {
@@ -87,12 +77,7 @@
 
   transform: translateX(-50%);
 
-  background: linear-gradient(
-    180deg,
-    #d8b4fe,
-    #a855f7 50%,
-    #d8b4fe
-  );
+  background: linear-gradient(180deg, #d8b4fe, #a855f7 50%, #d8b4fe);
 
   box-shadow:
     0 0 6px rgb(168 85 247 / 60%),
@@ -245,8 +230,7 @@
   left: 0;
   position: absolute;
   top: 0.1em;
-  text-shadow:
-    0 0 5px rgb(192 132 252 / 60%);
+  text-shadow: 0 0 5px rgb(192 132 252 / 60%);
 }
 
 /* ========================================

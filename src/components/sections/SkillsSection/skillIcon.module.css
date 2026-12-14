@@ -1,4 +1,3 @@
-
 .container {
   --celestial-color: #c084fc;
   --celestial-size: 96px;
@@ -30,16 +29,8 @@
   background: radial-gradient(
     circle closest-side,
     transparent 35%,
-    color-mix(
-      in srgb,
-      var(--celestial-color) 12%,
-      transparent
-    ) 55%,
-    color-mix(
-      in srgb,
-      var(--celestial-color) 4%,
-      transparent
-    ) 72%,
+    color-mix(in srgb, var(--celestial-color) 12%, transparent) 55%,
+    color-mix(in srgb, var(--celestial-color) 4%, transparent) 72%,
     transparent 90%
   );
 
@@ -72,9 +63,7 @@
   opacity: 0.85;
   stroke-width: 0.85;
   stroke: currentColor;
-  filter: drop-shadow(
-    0 0 2px var(--celestial-color)
-  );
+  filter: drop-shadow(0 0 2px var(--celestial-color));
 }
 
 .secondaryRing {
@@ -87,9 +76,7 @@
 .particles {
   fill: currentColor;
 
-  filter: drop-shadow(
-    0 0 1.5px var(--celestial-color)
-  );
+  filter: drop-shadow(0 0 1.5px var(--celestial-color));
 
   transition: opacity 300ms ease;
 }
@@ -100,9 +87,7 @@
   stroke: currentColor;
   stroke-width: 0.5;
 
-  filter:
-    drop-shadow(0 0 2px var(--celestial-color))
-    drop-shadow(0 0 5px var(--celestial-color));
+  filter: drop-shadow(0 0 2px var(--celestial-color)) drop-shadow(0 0 5px var(--celestial-color));
 }
 
 .icon {
@@ -113,15 +98,8 @@
   width: 34%;
   z-index: 1;
 
-  filter:
-    drop-shadow(0 0 3px var(--celestial-color))
-    drop-shadow(0 0 7px
-      color-mix(
-        in srgb,
-        var(--celestial-color) 45%,
-        transparent
-      )
-    );
+  filter: drop-shadow(0 0 3px var(--celestial-color))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--celestial-color) 45%, transparent));
 }
 
 /* ========================================
@@ -141,9 +119,7 @@
 }
 
 .container:hover .icon {
-  filter:
-    drop-shadow(0 0 5px var(--celestial-color))
-    drop-shadow(0 0 10px var(--celestial-color));
+  filter: drop-shadow(0 0 5px var(--celestial-color)) drop-shadow(0 0 10px var(--celestial-color));
 }
 
 /* ========================================

@@ -1,4 +1,3 @@
-
 import type { CSSProperties } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -21,9 +20,7 @@ const PARTICLES = Array.from({ length: 95 }, (_, index) => {
   return {
     x: CENTER + Math.cos(angle) * radius,
     y: CENTER + Math.sin(angle) * radius,
-    size: index % 9 === 0
-      ? 1.25
-      : 0.35 + (index % 4) * 0.15,
+    size: index % 9 === 0 ? 1.25 : 0.35 + (index % 4) * 0.15,
     opacity: 0.3 + (index % 6) * 0.12,
   };
 });
@@ -46,12 +43,7 @@ const STAR_PATH = `
   Z
 `;
 
-export function SkillIcon({
-  icon: Icon,
-  color,
-  size = 96,
-  className,
-}: SkillIconProps) {
+export function SkillIcon({ icon: Icon, color, size = 96, className }: SkillIconProps) {
   const customStyles = {
     '--celestial-color': color,
     '--celestial-size': `${size}px`,
@@ -59,43 +51,21 @@ export function SkillIcon({
 
   return (
     <div
-      className={[styles.container, className]
-        .filter(Boolean)
-        .join(' ')}
+      className={[styles.container, className].filter(Boolean).join(' ')}
       style={customStyles}
       aria-hidden="true"
     >
       <span className={styles.halo} />
 
-      <svg
-        className={styles.celestialRing}
-        viewBox="0 0 160 160"
-        fill="none"
-        focusable="false"
-      >
+      <svg className={styles.celestialRing} viewBox="0 0 160 160" fill="none" focusable="false">
         {/* Soft illuminated ring */}
-        <circle
-          className={styles.ringGlow}
-          cx={CENTER}
-          cy={CENTER}
-          r={RADIUS}
-        />
+        <circle className={styles.ringGlow} cx={CENTER} cy={CENTER} r={RADIUS} />
 
         {/* Primary circular outline */}
-        <circle
-          className={styles.primaryRing}
-          cx={CENTER}
-          cy={CENTER}
-          r={RADIUS}
-        />
+        <circle className={styles.primaryRing} cx={CENTER} cy={CENTER} r={RADIUS} />
 
         {/* Delicate outer ring */}
-        <circle
-          className={styles.secondaryRing}
-          cx={CENTER}
-          cy={CENTER}
-          r={RADIUS + 4}
-        />
+        <circle className={styles.secondaryRing} cx={CENTER} cy={CENTER} r={RADIUS + 4} />
 
         {/* Stardust particles */}
         <g className={styles.particles}>
@@ -112,17 +82,12 @@ export function SkillIcon({
 
         {/* Glowing celestial stars */}
         {STARS.map((star, index) => {
-          const x =
-            CENTER + Math.cos(star.angle) * star.radius;
+          const x = CENTER + Math.cos(star.angle) * star.radius;
 
-          const y =
-            CENTER + Math.sin(star.angle) * star.radius;
+          const y = CENTER + Math.sin(star.angle) * star.radius;
 
           return (
-            <g
-              key={index}
-              transform={`translate(${x} ${y}) scale(${star.size / 5})`}
-            >
+            <g key={index} transform={`translate(${x} ${y}) scale(${star.size / 5})`}>
               <path
                 d={STAR_PATH}
                 className={styles.star}
@@ -135,10 +100,7 @@ export function SkillIcon({
         })}
       </svg>
 
-      <Icon
-        className={styles.icon}
-        strokeWidth={1.6}
-      />
+      <Icon className={styles.icon} strokeWidth={1.6} />
     </div>
   );
 }

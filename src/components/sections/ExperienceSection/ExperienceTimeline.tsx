@@ -8,20 +8,12 @@ interface ExperienceTimelineProps {
   companies: ExperienceCompanyData[];
 }
 
-export function ExperienceTimeline({
-  companies,
-}: ExperienceTimelineProps) {
+export function ExperienceTimeline({ companies }: ExperienceTimelineProps) {
   return (
     <ol className={styles.timeline}>
       {companies.map((company, index) => (
-        <li
-          key={company.id}
-          className={styles.timelineItem}
-        >
-          <ExperienceCompany
-            company={company}
-            isLastCompany={index === companies.length - 1}
-          />
+        <li key={company.id} className={styles.timelineItem}>
+          <ExperienceCompany company={company} isLastCompany={index === companies.length - 1} />
         </li>
       ))}
     </ol>

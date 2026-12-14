@@ -9,18 +9,11 @@ export function ContactActions() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-4">
-        {email && (
-          <ArcaneButton icon="mail">Get in Touch</ArcaneButton>
-        )}
+        {email && <ArcaneButton icon="mail">Get in Touch</ArcaneButton>}
       </div>
       <div className={styles.socialLinks}>
         {github && (
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-          >
+          <a href={github} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
             <FaGithub size={22} aria-hidden="true" />
           </a>
         )}

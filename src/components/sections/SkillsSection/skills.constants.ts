@@ -1,11 +1,4 @@
-import {
-  CodeXml,
-  Server,
-  Layers,
-  ShieldCheck,
-  Terminal,
-  Sparkles,
-} from 'lucide-react';
+import { CodeXml, Server, Layers, ShieldCheck, Terminal, Sparkles } from 'lucide-react';
 
 import type { SkillCategory } from './skills.types';
 
@@ -18,7 +11,7 @@ export const SKILL_CATEGORIES = [
     skills: [
       { name: 'React' },
       { name: 'Angular' },
-      { name: 'AngularJS'},
+      { name: 'AngularJS' },
       { name: 'TypeScript' },
       { name: 'JavaScript' },
       { name: 'HTML5' },
@@ -32,11 +25,7 @@ export const SKILL_CATEGORIES = [
     title: 'Backend Development',
     icon: Server,
     color: '#528aff',
-    skills: [
-      { name: 'C#' },
-      { name: '.NET' },
-      { name: 'REST APIs' },
-    ],
+    skills: [{ name: 'C#' }, { name: '.NET' }, { name: 'REST APIs' }],
   },
   {
     id: 'architecture',
@@ -56,12 +45,7 @@ export const SKILL_CATEGORIES = [
     title: 'Testing & Quality',
     icon: ShieldCheck,
     color: '#36e8bb',
-    skills: [
-      { name: 'Vitest' },
-      { name: 'Storybook' },
-      { name: 'Jest' },
-      { name: 'Jasmine' },
-    ],
+    skills: [{ name: 'Vitest' }, { name: 'Storybook' }, { name: 'Jest' }, { name: 'Jasmine' }],
   },
   {
     id: 'tools',

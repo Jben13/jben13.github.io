@@ -1,10 +1,4 @@
-import {
-  Code2,
-  Languages,
-  Blocks,
-  Bot,
-  Sparkles,
-} from 'lucide-react';
+import { Code2, Languages, Blocks, Bot, Sparkles } from 'lucide-react';
 
 import type { LucideIcon } from 'lucide-react';
 import type { ProjectData } from './projects.types';
@@ -22,9 +16,7 @@ interface ProjectPreviewProps {
   project: ProjectData;
 }
 
-export function ProjectPreview({
-  project,
-}: ProjectPreviewProps) {
+export function ProjectPreview({ project }: ProjectPreviewProps) {
   const Icon = PROJECT_ICONS[project.id] ?? Code2;
 
   return (

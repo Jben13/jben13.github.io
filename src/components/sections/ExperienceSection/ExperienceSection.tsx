@@ -7,17 +7,11 @@ import styles from './experience.module.css';
 
 export function ExperienceSection() {
   return (
-    <section
-      id="experience"
-      className={styles.section}
-      aria-labelledby="experience-heading"
-    >
-      <Starfield className={styles.starfield} density={80}/>
+    <section id="experience" className={styles.section} aria-labelledby="experience-heading">
+      <Starfield className={styles.starfield} density={80} />
       <div className={styles.container}>
         <div className={styles.header}>
-          <SectionHeading id="experience-heading">
-            Professional Experience
-          </SectionHeading>
+          <SectionHeading id="experience-heading">Professional Experience</SectionHeading>
         </div>
         <ExperienceTimeline companies={[...EXPERIENCE]} />
       </div>
