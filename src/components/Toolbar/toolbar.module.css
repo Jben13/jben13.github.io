@@ -114,38 +114,10 @@
    ========================================= */
 
 .resumeButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   justify-self: end;
-
-  gap: 0.5rem;
-
-  min-height: 38px;
-  padding: 0.5rem 1rem;
-
-  border: 1px solid rgb(192 132 252 / 50%);
-  border-radius: var(--radius);
-
-  background: rgb(36 25 54 / 40%);
-
-  color: var(--foreground);
-
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-
-  transition:
-    background 200ms ease,
-    border-color 200ms ease,
-    box-shadow 200ms ease;
-}
-
-.resumeButton:hover {
-  border-color: #c084fc;
-  background: rgb(124 58 237 / 15%);
-
-  box-shadow: 0 0 16px rgb(139 92 246 / 20%);
+  width: fit-content;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* =========================================
@@ -264,7 +236,6 @@
 
 .brand:focus-visible,
 .navLink:focus-visible,
-.resumeButton:focus-visible,
 .mobileNavLink:focus-visible {
   outline: 2px solid #c084fc;
   outline-offset: 4px;
@@ -275,10 +246,10 @@
    Tablet
    ========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .container {
     gap: 1.25rem;
-    padding-inline: 6rem;
+    padding-inline: clamp(1.5rem, 8vw, 3rem);
   }
 
   .navigation {
@@ -293,9 +264,8 @@
 @media (max-width: 768px) {
   .container {
     grid-template-columns: 1fr auto;
-
     min-height: 72px;
-    padding-inline: 3.5rem;
+    padding-inline: clamp(3rem, 5vw, 3.5rem);
   }
 
   .navigation,

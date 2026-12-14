@@ -7,4 +7,4 @@ export const navigationItems = [
   { label: 'Contact', href: '#contact' },
 ] as const;
 
-export const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+export const resumeUrl = `${import.meta.env.BASE_URL}documents/Jessica_Benjamin_2026_Resume_v4.pdf`;

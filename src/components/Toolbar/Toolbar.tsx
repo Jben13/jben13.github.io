@@ -1,7 +1,5 @@
-import { Download } from 'lucide-react';
-
 import { useActiveSection } from '@/hooks/useActiveSection';
-
+import { ArcaneButton } from '@/components/common/ArcaneButton';
 import { ToolbarBrand } from './ToolbarBrand';
 import { ToolbarNavigation } from './ToolbarNavigation';
 import { ToolbarMobileMenu } from './ToolbarMobileMenu';
@@ -20,11 +18,15 @@ export function Toolbar() {
       <div className={styles.container}>
         <ToolbarBrand />
         <ToolbarNavigation activeSection={activeSection} />
-
-        <a href={resumeUrl} download className={styles.resumeButton}>
-          <Download size={16} aria-hidden="true" />
-          Résumé
-        </a>
+        <ArcaneButton
+          appearance="celestial"
+          icon="download"
+          href={resumeUrl}
+          download="Jessica_Benjamin_2026_Resume_v4.pdf"
+          className={styles.resumeButton}
+        >
+          Resume
+        </ArcaneButton>
 
         <ToolbarMobileMenu activeSection={activeSection} />
       </div>
