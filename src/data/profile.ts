@@ -3,7 +3,7 @@ export const PROFILE_INFO = {
   initials: 'JB',
   role: 'Senior Software Engineer',
   location: 'Greater Houston, Texas · Open to remote opportunities',
-  email: 'jessicabenjaminxiii@gmail.com',
+  email: 'mailto:jessicabenjaminxiii@gmail.com',
   github: 'https://github.com/jben13',
   linkedin: 'https://www.linkedin.com/in/jessicabenjamin13/',
   resume: `${import.meta.env.BASE_URL}resume.pdf`,
