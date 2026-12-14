@@ -1,73 +1,127 @@
-# React + TypeScript + Vite
+# ✨ Jessica Benjamin | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Solving complex problems with code and a touch of magic.
 
-Currently, two official plugins are available:
+My personal developer portfolio showcasing my professional experience,
+technical skills, and software engineering projects.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I am a Senior Software Engineer with over 8 years of experience building
+enterprise web and mobile applications, specializing in React, Angular,
+and TypeScript. I enjoy solving complex technical problems, building
+reusable and scalable software, and collaborating with others to create
+thoughtful user experiences.
 
-## React Compiler
+## 🌐 Live Portfolio
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[Explore My Portfolio](https://jben13.github.io/)
 
-## Expanding the ESLint configuration
+## 🔮 About the Project
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+This portfolio combines modern frontend development with a celestial-inspired
+design. It reflects both my professional experience as a software engineer
+and my creativity as a developer.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Responsive layouts across desktop, tablet, and mobile devices
+- Custom celestial-inspired theme and illustrations
+- Reusable and strongly typed React components
+- Custom UI components and interactive animations
+- Professional experience timeline
+- Technical skills showcase
+- Featured projects
+- Downloadable resume
+- Direct contact and professional networking links
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based UI development |
+| TypeScript | Type safety and maintainability |
+| Vite | Development environment and build tooling |
+| Tailwind CSS | Responsive styling and utility classes |
+| shadcn/ui | Reusable UI components |
+| Base UI | Accessible UI primitives |
+| Lucide React | Interface icons |
+| React Icons | Additional and brand icons |
+| Fontsource | Self-hosted variable fonts |
+| ESLint | Code quality and consistency |
+| GitHub Pages | Website hosting |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Jben13/jben13.github.io.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+cd jben13.github.io
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## 📦 Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## 🎨 Design Philosophy
+
+The visual design combines a dark violet color palette, celestial elements,
+subtle magical accents, and custom illustrations with a modern technical
+aesthetic.
+
+The goal is to create a portfolio that feels personal, creative, and
+professional while maintaining readability, accessibility, and usability.
+
+The project emphasizes:
+
+- Reusable component architecture
+- Separation of concerns
+- Consistent design patterns
+- Type-safe development
+- Responsive design
+- Maintainable and scalable code
+
+## 🤝 Let's Connect
+
+I am always interested in connecting with other developers, discussing
+technology, and exploring new software engineering opportunities.
+
+- [Portfolio](https://jben13.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/JessicaBenjamin13/)
+- [GitHub](https://github.com/Jben13)
+- [Email](mailto:jessicabenjaminxiii@gmail.com)
+
+---
+
+Designed and developed by **Jessica Benjamin**.
+
+*Built with code, creativity, and a touch of magic.* ✨
