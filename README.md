@@ -35,19 +35,19 @@ and my creativity as a developer.
 
 ## 🛠️ Technology Stack
 
-| Technology | Purpose |
-| --- | --- |
-| React | Component-based UI development |
-| TypeScript | Type safety and maintainability |
-| Vite | Development environment and build tooling |
-| Tailwind CSS | Responsive styling and utility classes |
-| shadcn/ui | Reusable UI components |
-| Base UI | Accessible UI primitives |
-| Lucide React | Interface icons |
-| React Icons | Additional and brand icons |
-| Fontsource | Self-hosted variable fonts |
-| ESLint | Code quality and consistency |
-| GitHub Pages | Website hosting |
+| Technology   | Purpose                                   |
+| ------------ | ----------------------------------------- |
+| React        | Component-based UI development            |
+| TypeScript   | Type safety and maintainability           |
+| Vite         | Development environment and build tooling |
+| Tailwind CSS | Responsive styling and utility classes    |
+| shadcn/ui    | Reusable UI components                    |
+| Base UI      | Accessible UI primitives                  |
+| Lucide React | Interface icons                           |
+| React Icons  | Additional and brand icons                |
+| Fontsource   | Self-hosted variable fonts                |
+| ESLint       | Code quality and consistency              |
+| GitHub Pages | Website hosting                           |
 
 ## 🚀 Getting Started
 
@@ -85,12 +85,12 @@ npm run dev
 
 ## 📦 Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the local development server   |
+| `npm run build`   | Create a production build            |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
+| `npm run lint`    | Run ESLint                           |
 
 ## 🎨 Design Philosophy
 
@@ -124,4 +124,4 @@ technology, and exploring new software engineering opportunities.
 
 Designed and developed by **Jessica Benjamin**.
 
-*Built with code, creativity, and a touch of magic.* ✨
+_Built with code, creativity, and a touch of magic._ ✨
